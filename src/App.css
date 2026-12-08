@@ -1741,3 +1741,138 @@ body {
     font-size: 36px;
   }
 }
+
+/* =========================================
+   CONTRIBUTION PAGE — ALIGNMENT FIX
+========================================= */
+
+.question-container {
+  width: 100%;
+  max-width: 850px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Center contribution content */
+.amount-section {
+  width: 100%;
+  max-width: 850px;
+  margin: 30px auto;
+  text-align: center;
+}
+
+.amount-section > .section-heading {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Selected cause */
+.selected-cause {
+  width: 100%;
+  max-width: 850px;
+  margin: 25px auto 32px;
+  text-align: center;
+}
+
+/* Amount choices */
+.amount-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+  margin: 20px auto;
+}
+
+.amount-card {
+  width: 100%;
+  min-height: 49px;
+  justify-content: center;
+}
+
+/* Custom amount */
+.custom-amount {
+  width: 100%;
+  max-width: 850px;
+  margin: 22px auto 0;
+  text-align: center;
+}
+
+.custom-amount .field {
+  width: 100%;
+  text-align: center;
+}
+
+.custom-amount .field label {
+  display: block;
+  margin-bottom: 13px;
+  text-align: center;
+}
+
+/* Rupee symbol INSIDE input */
+.currency-input {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 49px;
+  padding: 0 15px;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid #e3e5e0;
+  border-radius: 10px;
+}
+
+.currency-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--green);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.currency-input input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  font-size: 13px;
+}
+
+.currency-input input:focus {
+  border: 0;
+  box-shadow: none;
+}
+
+/* Contribution total */
+.contribution-summary {
+  width: 100%;
+  max-width: 850px;
+  margin: 35px auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+  .amount-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .selected-cause,
+  .amount-section,
+  .custom-amount,
+  .contribution-summary {
+    max-width: 100%;
+  }
+
+  .contribution-summary strong {
+    font-size: 21px;
+  }
+}
