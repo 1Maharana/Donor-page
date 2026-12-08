@@ -1876,3 +1876,263 @@ body {
     font-size: 21px;
   }
 }
+
+/* =========================================
+   IISc — UNIFIED CENTERED LAYOUT
+   Applies to ALL five steps
+========================================= */
+
+/* Main content alignment */
+.content-panel {
+  align-items: center;
+}
+
+.content-top,
+.question-container,
+.navigation,
+.error-message {
+  width: 100%;
+  max-width: 850px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Main headings and descriptions */
+.question-container {
+  text-align: center;
+}
+
+.question-container h1 {
+  width: 100%;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.question-description {
+  max-width: 570px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+/* Icons */
+.question-icon {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Section headings */
+.section-heading {
+  width: 100%;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* All card grids */
+.option-grid,
+.donation-grid,
+.relationship-grid,
+.amount-grid {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Center card content */
+.option-card,
+.donation-card {
+  align-items: center;
+  text-align: center;
+}
+
+.option-icon {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.option-card strong,
+.option-card > span,
+.donation-card strong,
+.donation-card > span {
+  width: 100%;
+  text-align: center;
+}
+
+/* Keep radio indicators in the top-right */
+.option-radio {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+/* Personal information */
+.personal-fields {
+  width: 100%;
+  max-width: 850px;
+  margin: 32px auto 0;
+}
+
+.form-fields,
+.form-grid {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.field {
+  width: 100%;
+  text-align: center;
+}
+
+.field label {
+  width: 100%;
+  text-align: center;
+}
+
+/* Input text remains left-aligned for usability */
+.field input,
+.field select,
+.field textarea {
+  text-align: left;
+}
+
+/* Conditional sections */
+.conditional-panel,
+.conditional-fields {
+  width: 100%;
+  text-align: center;
+}
+
+.conditional-heading {
+  justify-content: center;
+}
+
+/* Project selection */
+.project-field {
+  width: 100%;
+  max-width: 850px;
+  margin: 25px auto;
+  text-align: center;
+}
+
+/* Selected cause */
+.selected-cause {
+  width: 100%;
+  max-width: 850px;
+  margin: 25px auto 32px;
+  text-align: center;
+}
+
+/* Contribution section */
+.amount-section {
+  width: 100%;
+  max-width: 850px;
+  margin: 30px auto;
+  text-align: center;
+}
+
+.custom-amount {
+  width: 100%;
+  max-width: 850px;
+  margin: 22px auto 0;
+}
+
+.custom-amount label {
+  text-align: center;
+}
+
+.currency-input {
+  width: 100%;
+  text-align: left;
+}
+
+/* Contribution total */
+.contribution-summary {
+  width: 100%;
+  max-width: 850px;
+  margin: 35px auto 0;
+}
+
+/* Tax and receipt options */
+.conditional-panel .field {
+  text-align: center;
+}
+
+/* Review */
+.review-card {
+  width: 100%;
+  max-width: 850px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.review-heading {
+  justify-content: center;
+  position: relative;
+}
+
+.review-heading button {
+  position: absolute;
+  right: 0;
+}
+
+.review-row {
+  text-align: center;
+}
+
+.review-row span,
+.review-row strong {
+  text-align: center;
+}
+
+.review-total {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+/* Helper messages */
+.helper-note {
+  justify-content: center;
+  text-align: center;
+}
+
+/* Mobile consistency */
+@media (max-width: 650px) {
+  .question-container {
+    padding: 30px 0;
+    text-align: center;
+  }
+
+  .question-container h1 {
+    font-size: 36px;
+    text-align: center;
+  }
+
+  .question-description {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .option-grid,
+  .donation-grid,
+  .relationship-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .review-heading {
+    justify-content: center;
+  }
+
+  .review-heading button {
+    right: 0;
+  }
+}
