@@ -1,0 +1,1743 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+/* =========================================
+   1. GLOBAL
+========================================= */
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #222521;
+  background: #f7f8f5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+
+  --green: #27765e;
+  --green-dark: #1e5d49;
+  --green-light: #edf5f0;
+  --border: #e8e9e5;
+  --muted: #888d88;
+  --text: #222521;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+#root {
+  max-width: none;
+  padding: 0;
+}
+
+/* =========================================
+   2. MAIN LAYOUT
+========================================= */
+
+.page-shell {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0;
+  background: #f7f8f5;
+}
+
+.donation-app {
+  display: grid;
+  grid-template-columns: minmax(280px, 25%) minmax(0, 75%);
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #fff;
+  overflow: hidden;
+}
+
+/* =========================================
+   3. SIDEBAR
+========================================= */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
+  padding: 42px clamp(24px, 3vw, 52px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #fafaf8;
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #e7f0eb;
+  color: var(--green);
+}
+
+.brand h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.brand span {
+  display: block;
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 1.1px;
+}
+
+/* =========================================
+   4. SIDEBAR INTRO
+========================================= */
+
+.sidebar-intro {
+  margin-top: 65px;
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.sidebar-intro h1 {
+  margin: 17px 0 13px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(25px, 2.4vw, 34px);
+  font-weight: 500;
+  line-height: 1.3;
+  color: #183c30;
+}
+
+.sidebar-intro p {
+  margin: 0;
+  color: #777d77;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   5. FIVE-STEP PROGRESS TRACKER
+========================================= */
+
+.sidebar-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  width: 100%;
+  margin-top: 48px;
+}
+
+.sidebar-step {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 58px;
+  gap: 14px;
+  padding: 8px 0;
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+
+.sidebar-step.active,
+.sidebar-step.completed {
+  opacity: 1;
+}
+
+/* Step title and subtitle on LEFT */
+
+.sidebar-step > div:last-child {
+  order: 1;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.sidebar-step strong,
+.sidebar-step span {
+  display: block;
+  text-align: left;
+}
+
+.sidebar-step strong {
+  color: #252a25;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.sidebar-step.active strong {
+  color: var(--green);
+}
+
+.sidebar-step span {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* Rounded-square number indicators on RIGHT */
+
+.step-number {
+  order: 2;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 12px;
+
+  border: 1px solid #dedfdc;
+  border-radius: 10px;
+
+  background: #fff;
+  color: #737a73;
+  font-size: 11px;
+  font-weight: 600;
+
+  transition: all 0.2s ease;
+}
+
+.sidebar-step.active .step-number,
+.sidebar-step.completed .step-number {
+  color: #fff;
+  background: var(--green);
+  border-color: var(--green);
+}
+
+/* =========================================
+   6. SUPPORT PANEL
+========================================= */
+
+.sidebar-footer {
+  display: block;
+  width: 100%;
+  margin-top: 30px;
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.support-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 16px;
+}
+
+.support-icon {
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: var(--green-light);
+  color: var(--green);
+}
+
+.support-card-heading strong {
+  display: block;
+  color: #252a25;
+  font-size: 12px;
+}
+
+.support-card-heading p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.support-contact-item {
+  padding: 14px 0;
+  border-top: 1px dotted #d9dcd7;
+}
+
+.support-contact-item > strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #252a25;
+  font-size: 11px;
+}
+
+.support-contact-item p {
+  margin: 0 0 9px;
+  color: #858a84;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.support-contact-item a {
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.support-contact-item a:hover {
+  text-decoration: underline;
+}
+
+.support-copyright {
+  padding-top: 12px;
+  border-top: 1px dotted #d9dcd7;
+  color: #999e98;
+  font-size: 9px;
+}
+
+/* =========================================
+   7. MAIN CONTENT PANEL
+========================================= */
+
+.content-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 42px clamp(35px, 7vw, 120px) 25px;
+  background: #fff;
+}
+
+.content-top,
+.question-container,
+.navigation,
+.error-message {
+  width: 100%;
+  max-width: 850px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.progress-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.progress-track {
+  height: 3px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #edeeeb;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--green);
+  transition: width 0.3s ease;
+}
+
+/* =========================================
+   8. STEP CONTENT
+========================================= */
+
+.question-container {
+  margin-top: auto;
+  margin-bottom: auto;
+  padding: 48px 0;
+  animation: appear 0.35s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.question-icon {
+  width: 49px;
+  height: 49px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 27px;
+  border-radius: 15px;
+  background: #edf4ef;
+  color: var(--green);
+}
+
+.question-container h1 {
+  margin: 13px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(27px, 3vw, 35px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.6px;
+}
+
+.question-description {
+  max-width: 500px;
+  margin-bottom: 35px;
+  color: #858a85;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   9. SECTION HEADINGS
+========================================= */
+
+.section-heading {
+  margin: 8px 0 14px;
+  color: #292e29;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.personal-fields {
+  margin-top: 32px;
+}
+
+/* =========================================
+   10. OPTION CARDS
+========================================= */
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.option-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 155px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: #fff;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.option-card:hover {
+  transform: translateY(-2px);
+  border-color: #9bb9a9;
+}
+
+.option-card.selected {
+  border: 1.5px solid var(--green);
+  background: #f5faf6;
+  box-shadow: 0 0 0 3px rgba(39, 118, 94, 0.06);
+}
+
+.option-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 17px;
+  border-radius: 10px;
+  background: #f3f4f1;
+  color: #535d55;
+}
+
+.option-card.selected .option-icon {
+  background: #e2eee6;
+  color: var(--green);
+}
+
+.option-card strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.option-card > span {
+  margin-top: 6px;
+  color: #91958f;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.option-radio {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d9ddd8;
+  border-radius: 50%;
+}
+
+.option-card.selected .option-radio {
+  color: white;
+  background: var(--green);
+  border-color: var(--green);
+}
+
+/* =========================================
+   11. DONATION CATEGORY CARDS
+========================================= */
+
+.donation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.donation-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 145px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: #fff;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.donation-card:hover {
+  transform: translateY(-2px);
+  border-color: #9bb9a9;
+}
+
+.donation-card.selected {
+  border: 1.5px solid var(--green);
+  background: #f5faf6;
+  box-shadow: 0 0 0 3px rgba(39, 118, 94, 0.06);
+}
+
+.donation-card strong {
+  margin-top: 5px;
+  font-size: 13px;
+}
+
+.donation-card > span {
+  margin-top: 7px;
+  color: #888d88;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   12. FORM FIELDS
+========================================= */
+
+.form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.field label {
+  color: #303530;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.field label span {
+  color: #c15c4c;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  border: 1px solid #e3e5e0;
+  border-radius: 9px;
+  background: #fff;
+  color: #252a25;
+  outline: none;
+  font-family: inherit;
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+
+.field input {
+  height: 46px;
+  padding: 0 14px;
+}
+
+.field select {
+  height: 46px;
+  padding: 0 14px;
+}
+
+.field textarea {
+  min-height: 85px;
+  padding: 13px;
+  resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(39, 118, 94, 0.08);
+}
+
+.field input::placeholder {
+  color: #adb1ac;
+}
+
+.field-hint {
+  display: block;
+  margin-top: 6px;
+  color: #929790;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.optional {
+  color: #999;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+/* =========================================
+   13. CONDITIONAL PANELS
+========================================= */
+
+.conditional-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+  border: 1px solid #dce9df;
+  border-radius: 12px;
+  background: #f8fbf8;
+  animation: appear 0.3s ease;
+}
+
+.conditional-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 2px;
+  color: var(--green);
+}
+
+.conditional-heading strong,
+.conditional-heading span {
+  display: block;
+}
+
+.conditional-heading strong {
+  color: #303b32;
+  font-size: 12px;
+}
+
+.conditional-heading span {
+  margin-top: 4px;
+  color: #8a928a;
+  font-size: 10px;
+}
+
+/* =========================================
+   14. PROJECT SELECTION
+========================================= */
+
+.project-field {
+  margin: 25px 0 10px;
+  animation: appear 0.3s ease;
+}
+
+.project-field select {
+  width: 100%;
+  height: 49px;
+  padding: 0 14px;
+  border: 1px solid #e3e5e0;
+  border-radius: 9px;
+  background: #fff;
+  color: #343a35;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.project-field select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(39, 118, 94, 0.08);
+}
+
+/* =========================================
+   15. SELECTION CONFIRMATION
+========================================= */
+
+.selection-confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 16px;
+  border: 1px solid #dce9df;
+  border-radius: 11px;
+  background: #f4f9f5;
+  color: var(--green);
+  animation: appear 0.3s ease;
+}
+
+.selection-confirmation strong,
+.selection-confirmation span {
+  display: block;
+}
+
+.selection-confirmation strong {
+  color: #304b3b;
+  font-size: 12px;
+}
+
+.selection-confirmation span {
+  margin-top: 5px;
+  color: #78877c;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   16. SELECTED CAUSE
+========================================= */
+
+.selected-cause {
+  margin: 22px 0 30px;
+  padding: 17px 20px;
+  border: 1px solid #dce9df;
+  border-radius: 12px;
+  background: #f6faf6;
+}
+
+.selected-cause span,
+.selected-cause strong,
+.selected-cause small {
+  display: block;
+}
+
+.selected-cause span {
+  color: var(--green);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.selected-cause strong {
+  margin-top: 9px;
+  font-size: 14px;
+}
+
+.selected-cause small {
+  margin-top: 5px;
+  color: #828a82;
+  font-size: 11px;
+}
+
+/* =========================================
+   17. DONATION AMOUNT
+========================================= */
+
+.amount-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 17px 0;
+}
+
+.amount-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 49px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fff;
+  color: #363b36;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.amount-card:hover {
+  border-color: #9bb9a9;
+}
+
+.amount-card.selected {
+  border-color: var(--green);
+  background: #f0f7f2;
+  color: var(--green);
+}
+
+.currency-input {
+  display: flex;
+  align-items: center;
+  padding-left: 14px;
+  border: 1px solid #e3e5e0;
+  border-radius: 9px;
+}
+
+.currency-input:focus-within {
+  border-color: var(--green);
+}
+
+.currency-input > span {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.currency-input input {
+  border: none;
+  box-shadow: none;
+}
+
+.currency-input input:focus {
+  box-shadow: none;
+}
+
+.custom-amount {
+  margin-top: 15px;
+}
+
+.contribution-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 22px;
+  padding: 19px 0;
+  border-top: 1px solid var(--border);
+}
+
+.contribution-summary span {
+  color: #777d77;
+  font-size: 13px;
+}
+
+.contribution-summary strong {
+  color: var(--green);
+  font-size: 25px;
+}
+
+/* =========================================
+   18. REVIEW CARD
+========================================= */
+
+.review-card {
+  padding: 8px 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.review-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.review-heading strong {
+  font-size: 13px;
+}
+
+.review-heading button {
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.review-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.review-row span {
+  flex-shrink: 0;
+  color: #888d88;
+  font-size: 12px;
+}
+
+.review-row strong {
+  text-align: right;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.review-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 10px;
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+}
+
+.review-total span {
+  color: #666;
+  font-size: 13px;
+}
+
+.review-total strong {
+  color: var(--green);
+  font-size: 23px;
+}
+
+/* =========================================
+   19. HELPER NOTE
+========================================= */
+
+.helper-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 23px;
+  color: #838982;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   20. NAVIGATION
+========================================= */
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.back-button,
+.continue-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 44px;
+  padding: 0 21px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.back-button {
+  border: 1px solid #e4e5e1;
+  background: #fff;
+  color: #606760;
+}
+
+.back-button:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.back-button:hover:not(:disabled) {
+  background: #f5f6f3;
+}
+
+.continue-button {
+  border: 0;
+  background: #222822;
+  color: #fff;
+}
+
+.continue-button:hover {
+  transform: translateY(-1px);
+  background: var(--green-dark);
+}
+
+/* =========================================
+   21. ERROR AND FOOTER
+========================================= */
+
+.error-message {
+  margin-top: -12px;
+  margin-bottom: 17px;
+  padding: 11px 14px;
+  border: 1px solid #f1d6d0;
+  border-radius: 8px;
+  background: #fff2ef;
+  color: #b4483c;
+  font-size: 11px;
+}
+
+.content-footer {
+  margin: 24px 0 0;
+  color: #a0a49f;
+  font-size: 10px;
+  text-align: center;
+}
+
+/* =========================================
+   22. LARGE SCREENS
+========================================= */
+
+@media (min-width: 1400px) {
+  .sidebar {
+    padding-left: 4vw;
+    padding-right: 4vw;
+  }
+
+  .content-panel {
+    padding-left: 9vw;
+    padding-right: 9vw;
+  }
+}
+
+/* =========================================
+   23. TABLET
+========================================= */
+
+@media (max-width: 900px) and (min-width: 651px) {
+  .donation-app {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+
+  .sidebar {
+    padding: 30px 22px;
+  }
+
+  .content-panel {
+    padding: 35px 28px 25px;
+  }
+
+  .sidebar-intro h1 {
+    font-size: 27px;
+  }
+
+  .relationship-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   24. MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+  .page-shell {
+    padding: 0;
+    background: #fff;
+  }
+
+  .donation-app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+
+  /* Mobile sidebar */
+
+  .sidebar {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: 0;
+    padding: 22px 24px 20px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    overflow: visible;
+  }
+
+  .brand {
+    gap: 12px;
+  }
+
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand h2 {
+    font-size: 14px;
+  }
+
+  .brand span {
+    font-size: 7px;
+  }
+
+  /* Mobile intro */
+
+  .sidebar-intro {
+    margin-top: 36px;
+    text-align: left;
+  }
+
+  .sidebar-intro .eyebrow {
+    display: block;
+    margin-bottom: 14px;
+  }
+
+  .sidebar-intro h1 {
+    margin: 0 0 12px;
+    color: #183c30;
+    font-size: 27px;
+    line-height: 1.25;
+    text-align: left;
+  }
+
+  .sidebar-intro p {
+    max-width: 360px;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.8;
+    text-align: left;
+  }
+
+  /* Mobile progress tracker */
+
+  .sidebar-steps {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    width: 100%;
+    margin-top: 28px;
+  }
+
+  .sidebar-step {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 68px;
+    padding: 10px 0;
+    gap: 14px;
+    flex: none;
+    text-align: left;
+  }
+
+  .sidebar-step > div:last-child {
+    order: 1;
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+  }
+
+  .sidebar-step strong {
+    display: block;
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: left;
+  }
+
+  .sidebar-step span {
+    display: block;
+    margin-top: 5px;
+    font-size: 10px;
+    line-height: 1.4;
+    text-align: left;
+  }
+
+  .step-number {
+    order: 2;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    margin-left: 12px;
+    border-radius: 10px;
+    font-size: 11px;
+  }
+
+  /* Mobile support */
+
+  .sidebar-footer {
+    margin-top: 18px;
+    padding: 15px;
+  }
+
+  /* Mobile content */
+
+  .content-panel {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 70vh;
+    min-height: 70dvh;
+    padding: 25px 22px;
+  }
+
+  .content-top {
+    width: 100%;
+  }
+
+  .progress-heading {
+    font-size: 9px;
+  }
+
+  .question-container {
+    margin: 28px auto;
+    padding: 15px 0;
+  }
+
+  .question-icon {
+    width: 43px;
+    height: 43px;
+    margin-bottom: 22px;
+  }
+
+  .question-container h1 {
+    font-size: 28px;
+  }
+
+  .question-description {
+    margin-bottom: 27px;
+    font-size: 12px;
+  }
+
+  /* Mobile cards */
+
+  .option-grid,
+  .donation-grid,
+  .relationship-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .option-card {
+    min-height: 135px;
+    padding: 13px;
+  }
+
+  .option-card strong,
+  .donation-card strong {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .option-card > span,
+  .donation-card > span {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .option-icon {
+    margin-bottom: 13px;
+  }
+
+  .donation-card {
+    min-height: 140px;
+    padding: 14px;
+  }
+
+  /* Mobile form */
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .conditional-panel {
+    padding: 15px;
+  }
+
+  .amount-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .selected-cause {
+    padding: 15px;
+  }
+
+  .contribution-summary strong {
+    font-size: 22px;
+  }
+
+  /* Mobile review */
+
+  .review-card {
+    padding: 8px 14px;
+  }
+
+  .review-row {
+    gap: 10px;
+  }
+
+  .review-row span,
+  .review-row strong {
+    font-size: 11px;
+  }
+
+  /* Mobile navigation */
+
+  .navigation {
+    margin-top: auto;
+    padding-top: 15px;
+  }
+
+  .back-button,
+  .continue-button {
+    height: 43px;
+    padding: 0 16px;
+    font-size: 11px;
+  }
+
+  .content-footer {
+    margin-top: 20px;
+  }
+}
+
+/* =========================================
+   25. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================
+   ONE CONTINUOUS PAGE — NO INNER SCROLLBARS
+========================================= */
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+body {
+  overflow-y: auto;
+}
+
+.page-shell {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  overflow: visible;
+}
+
+.donation-app {
+  display: grid;
+  grid-template-columns: minmax(280px, 25%) minmax(0, 75%);
+  align-items: stretch;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  overflow: visible;
+}
+
+/* Sidebar belongs to the same page flow */
+.sidebar {
+  position: relative;
+  top: auto;
+  align-self: stretch;
+  width: 100%;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: visible;
+  justify-content: flex-start;
+}
+
+/* Keep the steps and assistance card together */
+.sidebar-steps {
+  margin-top: 48px;
+  margin-bottom: 35px;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+}
+
+/* Main content expands naturally */
+.content-panel {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: visible;
+  justify-content: flex-start;
+}
+
+.question-container {
+  margin-top: 55px;
+  margin-bottom: 55px;
+}
+
+/* Mobile: stack both sections into one page */
+@media (max-width: 650px) {
+  .donation-app {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    overflow: visible;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .content-panel {
+    width: 100%;
+    min-height: 70vh;
+    height: auto;
+    overflow: visible;
+  }
+
+  .sidebar-footer {
+    margin-top: 20px;
+  }
+
+  .question-container {
+    margin-top: 30px;
+    margin-bottom: 30px;
+  }
+}
+
+/* =========================================
+   IISc — EDITORIAL ABSTRACT BACKGROUND
+========================================= */
+
+.content-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 52% 40%,
+      #fff0df 0%,
+      #fbe5dc 48%,
+      #fff0d8 100%
+    );
+
+  background-color: #fff0e5;
+}
+
+/* Keep form elements above the artwork */
+.content-panel > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================
+   ABSTRACT COLOUR COMPOSITION
+========================================= */
+
+.content-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    /* Coral panel on the left */
+    linear-gradient(
+      90deg,
+      #e66f61 0%,
+      #e66f61 14%,
+      transparent 14%,
+      transparent 86%,
+      #e9a03b 86%,
+      #e9a03b 100%
+    ),
+
+    /* Soft central glow */
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(255, 238, 215, 0.95),
+      rgba(250, 219, 205, 0.7) 65%,
+      transparent 100%
+    );
+}
+
+/* =========================================
+   TEXTURE + ABSTRACT SHAPES
+========================================= */
+
+.content-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  opacity: 0.32;
+
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.75) 0.7px,
+      transparent 1px
+    );
+
+  background-size: 4px 4px;
+
+  mask-image: linear-gradient(
+    90deg,
+    black 0%,
+    transparent 25%,
+    transparent 75%,
+    black 100%
+  );
+}
+
+/* =========================================
+   RESPONSIVE ARTWORK
+========================================= */
+
+@media (max-width: 900px) {
+  .content-panel::before {
+    background:
+      linear-gradient(
+        90deg,
+        #e66f61 0%,
+        #e66f61 8%,
+        transparent 8%,
+        transparent 92%,
+        #e9a03b 92%,
+        #e9a03b 100%
+      ),
+      radial-gradient(
+        ellipse at center,
+        #fff0df,
+        #fbe5dc 100%
+      );
+  }
+}
+
+@media (max-width: 650px) {
+  .content-panel {
+    background: #fff0e5;
+  }
+
+  .content-panel::before {
+    background:
+      radial-gradient(
+        circle at 0% 0%,
+        rgba(230, 111, 97, 0.20),
+        transparent 38%
+      ),
+      radial-gradient(
+        circle at 100% 100%,
+        rgba(233, 160, 59, 0.20),
+        transparent 38%
+      ),
+      linear-gradient(
+        135deg,
+        #fff0e5,
+        #fbe9df
+      );
+  }
+
+  .content-panel::after {
+    opacity: 0.15;
+  }
+}
+
+/* Soft paper-like cards */
+
+.option-card,
+.donation-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  border-color: rgba(225, 218, 207, 0.8);
+}
+
+.option-card.selected,
+.donation-card.selected {
+  background: rgba(241, 249, 242, 0.96);
+  border-color: var(--green);
+}
+
+/* Main content readability */
+.question-container h1 {
+  color: #233b30;
+}
+
+.question-description {
+  color: #77766f;
+}
+
+/* =========================================
+   IISc — EDITORIAL TYPOGRAPHY
+========================================= */
+
+/* Main display headings */
+.sidebar-intro h1,
+.question-container h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  letter-spacing: -0.7px;
+  color: #183c30;
+}
+
+/* Sidebar headline */
+.sidebar-intro h1 {
+  font-size: clamp(35px, 3vw, 45px);
+  line-height: 1.08;
+}
+
+/* Main step heading */
+.question-container h1 {
+  font-size: clamp(38px, 3.5vw, 48px);
+  line-height: 1.12;
+  margin: 14px 0 16px;
+}
+
+/* Supporting descriptions */
+.sidebar-intro p,
+.question-description {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.85;
+  letter-spacing: 0.05px;
+}
+
+/* Section headings */
+.section-heading {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.15px;
+}
+
+/* Step labels */
+.sidebar-step strong {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05px;
+}
+
+/* Eyebrow labels */
+.eyebrow,
+.page-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+}
+
+/* Form labels */
+.field label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Mobile typography */
+@media (max-width: 650px) {
+  .sidebar-intro h1 {
+    font-size: 36px;
+  }
+
+  .question-container h1 {
+    font-size: 36px;
+  }
+}
