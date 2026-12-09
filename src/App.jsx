@@ -1,49 +1,29 @@
+import { useEffect, useState } from "react";
 import {
-  // existing icons...
-} from "lucide-react";
-import {
-  IndianRupee,
-  // keep all your existing icons here
-} from "lucide-react";
-import { useState } from "react";
-import {
-  GraduationCap, HeartHandshake, Mail, ArrowRight, ArrowLeft,
-  Check, Building2, UserRound, ShieldCheck, Sparkles, Landmark,
-  BookOpen, BriefcaseBusiness, Users, Receipt, FileCheck, Heart
+  Landmark, HeartHandshake, Users, GraduationCap, Building2,
+  CreditCard, IndianRupee, ArrowUpRight, ChevronLeft, ChevronRight
 } from "lucide-react";
 import "./App.css";
 
-const relationships = [
-  { id: "alumni", title: "IISc Alumnus", description: "I studied at IISc.", icon: GraduationCap },
-  { id: "faculty", title: "Faculty / Staff", description: "I work at IISc.", icon: BriefcaseBusiness },
-  { id: "student", title: "Current Student", description: "I study at IISc.", icon: BookOpen },
-  { id: "organisation", title: "Organisation", description: "I represent an organisation.", icon: Building2 },
-  { id: "family", title: "Family / Associate", description: "I am connected to IISc.", icon: Users },
-  { id: "other", title: "Other Supporter", description: "I wish to support IISc.", icon: HeartHandshake },
-];
-
-const categories = [
+const slides = [
   {
-    id: "odaa",
-    title: "Donation to ODAA Projects",
-    description: "Support projects and initiatives at IISc.",
-    icon: HeartHandshake,
+    image: "/imran-molla-C4JSjlO6GV8-unsplash%201.webp",
+    title: "A community that moves discovery forward.",
+    caption: "Support the people and ideas shaping tomorrow.",
   },
   {
-    id: "reunion",
-    title: "Alumni Reunion 2026",
-    description: "Contribute towards the alumni reunion.",
-    icon: Users,
+    image: "/imran-molla-C4JSjlO6GV8-unsplash%202.webp",
+    title: "Every opportunity begins with support.",
+    caption: "Help students learn, explore and achieve more.",
   },
   {
-    id: "corpus",
-    title: "Donation to Institute Corpus",
-    description: "Support the institute's corpus.",
-    icon: Landmark,
+    image: "/imran-molla-C4JSjlO6GV8-unsplash%203.webp",
+    title: "Be part of the IISc story.",
+    caption: "Your contribution can make a lasting difference.",
   },
 ];
 
-const projects = [
+const projectOptions = [
   "AANA UG Women Fellowships",
   "Alumni Drives",
   "Prof R Kumar Fund",
@@ -55,745 +35,246 @@ const projects = [
   "Others",
 ];
 
-const amounts = ["1000", "2500", "5000", "10000", "25000", "50000"];
 
-const steps = [
-  { title: "About You", subtitle: "Your personal details" },
-  { title: "Choose Your Cause", subtitle: "Select a project" },
-  { title: "Your Contribution", subtitle: "Choose an amount" },
-  { title: "Tax & Receipt", subtitle: "Receipt preferences" },
-  { title: "Review", subtitle: "Confirm your information" },
+const departmentOptions = [
+  "Aerospace Engineering (AE)",
+  "Biochemistry (BC)",
+  "Bioengineering (BE)",
+  "Centre for Atmospheric and Oceanic Sciences (CAOS)",
+  "Centre for Continuing Education",
+  "Centre for Earth Sciences (CEaS)",
+  "Centre for Ecological Sciences (CES)",
+  "Centre for High Energy Physics (CHEP)",
+  "Centre for Infrastructure, Sustainable Transportation and Urban Planning (CiSTUP)",
+  "Centre for Nano Science and Engineering (CeNSE)",
+  "Centre for NeuroScience (CNS)",
+  "Centre for Product Design and Manufacturing (CPDM)",
+  "Centre for Sustainable Technologies (CST)",
+  "Chemical Engineering (CE)",
+  "Civil Engineering (CIE)",
+  "Computational and Data Sciences (CDS)",
+  "Computer Science and Automation (CSA)",
+  "Developmental Biology and Genetics (DBG)",
+  "Divecha Centre for Climate Change (DCCC)",
+  "Electrical Communication Engineering (ECE)",
+  "Electrical Engineering (EE)",
+  "Electronic Systems Engineering (ESE)",
+  "Inorganic and Physical Chemistry (IPC)",
+  "Instrumentation and Applied Physics (IAP)",
+  "Interdisciplinary Centre for Energy Research (ICER)",
+  "Interdisciplinary Centre for Water Research (ICWaR)",
+  "Management Studies",
+  "Materials Engineering (MAT ENG)",
+  "Materials Research Centre (MRC)",
+  "Mathematics (MA)",
+  "Mechanical Engineering (ME)",
+  "Microbiology and Cell Biology (MCB)",
+  "Molecular Biophysics Unit (MBU)",
+  "Organic Chemistry (OC)",
+  "Physics (PHY)",
+  "Robert Bosch Centre for Cyber Physical Systems (RBCCPS)",
+  "Solid State and Structural Chemistry Unit (SSSCU)",
 ];
 
+const graduationYears = Array.from({ length: 2026 - 1950 + 1 }, (_, index) => 1950 + index);
+
 const initialForm = {
-  relationship: "",
   name: "",
   email: "",
   phone: "",
+  address: "",
+  isAlumni: "yes",
   department: "",
   graduationYear: "",
-  organisationName: "",
-  donationType: "",
+  donationType: "odaa",
+  amount: "",
   project: "",
-  amount: "5000",
-  customAmount: "",
+  reunionHeads: "",
   requires80G: "",
   pan: "",
   remarks: "",
 };
 
 export default function App() {
-  const [step, setStep] = useState(1);
+  const [slideIndex, setSlideIndex] = useState(0);
   const [form, setForm] = useState(initialForm);
-  const [error, setError] = useState("");
-  const [reviewed, setReviewed] = useState(false);
+  const [errors, setErrors] = useState({});
 
-  const update = (key, value) => {
-    setForm(previous => ({ ...previous, [key]: value }));
-    setError("");
-    setReviewed(false);
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setSlideIndex((current) => (current + 1) % slides.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const update = (field, value) => {
+    setForm((current) => {
+      const next = {
+        ...current,
+        [field]: value,
+        ...(field === "donationType" ? { project: "", reunionHeads: "", amount: "", requires80G: "", pan: "" } : {}),
+      };
+      if (field === "amount" && Number(value) <= 10000) {
+        next.requires80G = "";
+        next.pan = "";
+      }
+      return next;
+    });
+    setErrors((current) => ({ ...current, [field]: "", requires80G: "", pan: "" }));
   };
 
-  const isAlumni = form.relationship === "alumni";
-  const isOrganisation = form.relationship === "organisation";
-  const isODAA = form.donationType === "odaa";
-  const isCustom = form.amount === "custom";
+  const donationAmount = Number(form.amount) || 0;
+  const show80GOptions = donationAmount > 10000;
 
-  const finalAmount = isCustom
-    ? Number(form.customAmount)
-    : Number(form.amount);
-
-  const next = () => {
-    let message = "";
-
-    if (step === 1) {
-      if (!form.relationship)
-        message = "Please select your relationship with IISc.";
-      else if (!form.name.trim())
-        message = "Please enter your full name.";
-      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
-        message = "Please enter a valid email address.";
-      else if (!/^\d{10}$/.test(form.phone))
-        message = "Please enter a valid 10-digit mobile number.";
-      else if (isAlumni && (!form.department.trim() || !form.graduationYear))
-        message = "Please complete your alumni information.";
-      else if (
-        isAlumni &&
-        (!/^\d{4}$/.test(form.graduationYear) ||
-          Number(form.graduationYear) > new Date().getFullYear() ||
-          Number(form.graduationYear) < 1900)
-      )
-        message = "Please enter a valid graduation year.";
-      else if (isOrganisation && !form.organisationName.trim())
-        message = "Please enter your organisation name.";
+  const validate = () => {
+    const nextErrors = {};
+    if (!form.name.trim()) nextErrors.name = "Enter your full name.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) nextErrors.email = "Enter a valid email address.";
+    if (!/^\d{10}$/.test(form.phone.replace(/\D/g, ""))) nextErrors.phone = "Enter a 10-digit mobile number.";
+    if (!form.donationType) nextErrors.donationType = "Choose a donation category.";
+    if (form.donationType === "odaa" && !form.project) nextErrors.project = "Choose a project.";
+    if (form.donationType === "reunion" && !form.reunionHeads) nextErrors.reunionHeads = "Choose the number of registrations.";
+    if ((form.donationType === "odaa" || form.donationType === "corpus") && !form.remarks.trim()) nextErrors.remarks = "Please add the requested details.";
+    if (!form.amount || donationAmount <= 0) nextErrors.amount = "Enter a valid donation amount.";
+    if (show80GOptions && !form.requires80G) nextErrors.requires80G = "Please choose whether you need a Section 80G receipt.";
+    if (show80GOptions && form.requires80G === "yes" && !form.pan.trim()) nextErrors.pan = "Enter your PAN number to request a Section 80G receipt.";
+    if (show80GOptions && form.requires80G === "yes" && form.pan && !/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(form.pan.trim().toUpperCase())) {
+      nextErrors.pan = "Enter a valid PAN number.";
     }
-
-    if (step === 2) {
-      if (!form.donationType)
-        message = "Please select a donation category.";
-      else if (isODAA && !form.project)
-        message = "Please select an IISc project.";
-    }
-
-    if (step === 3) {
-      if (!Number.isFinite(finalAmount) || finalAmount <= 0)
-        message = "Please enter a valid donation amount.";
-    }
-
-    if (step === 4) {
-      if (!form.requires80G)
-        message = "Please select your receipt preference.";
-      else if (
-        form.requires80G === "yes" &&
-        !/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(form.pan.trim().toUpperCase())
-      )
-        message = "Please enter a valid PAN number.";
-    }
-
-    if (message) {
-      setError(message);
-      return;
-    }
-
-    setError("");
-    setStep(previous => Math.min(previous + 1, 5));
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
   };
 
-  const back = () => {
-    setError("");
-    setStep(previous => Math.max(previous - 1, 1));
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    if (!validate()) return;
+    // This UI does not submit donor data or process payment. Connect the approved IISc API/payment flow here.
+    window.alert("Your details are ready. Connect the approved IISc donor and payment integration before accepting live donations.");
   };
 
-  const selectedCategory = categories.find(
-    item => item.id === form.donationType
-  );
-
-  const firstName = form.name.trim().split(" ")[0];
-
-  const editStep = number => {
-    setStep(number);
-    setError("");
-    setReviewed(false);
+  const goToSlide = (direction) => {
+    setSlideIndex((current) => (current + direction + slides.length) % slides.length);
   };
 
   return (
-    <main className="page-shell">
-      <div className="donation-app">
+    <main className="donor-page">
+      <aside className="promo-panel" aria-label="IISc giving highlights">
+        {slides.map((slide, index) => (
+          <div
+            className={`promo-slide ${index === slideIndex ? "active" : ""}`}
+            key={slide.image}
+            style={{ backgroundImage: `url("${slide.image}")` }}
+            aria-hidden={index !== slideIndex}
+          >
+            <div className="promo-shade" />
+            <div className="promo-copy">
+              <span className="promo-kicker">INDIAN INSTITUTE OF SCIENCE</span>
+              <h2>{slide.title}</h2>
+              <p>{slide.caption}</p>
+            </div>
+          </div>
+        ))}
+        <div className="promo-controls">
+          <button type="button" onClick={() => goToSlide(-1)} aria-label="Previous image"><ChevronLeft size={17} /></button>
+          <div className="promo-dots" aria-label={`Slide ${slideIndex + 1} of ${slides.length}`}>
+            {slides.map((slide, index) => (
+              <button key={slide.image} type="button" className={index === slideIndex ? "active" : ""} onClick={() => setSlideIndex(index)} aria-label={`Show image ${index + 1}`} />
+            ))}
+          </div>
+          <button type="button" onClick={() => goToSlide(1)} aria-label="Next image"><ChevronRight size={17} /></button>
+        </div>
+        <a className="promo-project-link" href="https://odaa.iisc.ac.in/ongoing-initiatives/" target="_blank" rel="noreferrer">
+          Explore ODAA projects <ArrowUpRight size={15} />
+        </a>
+      </aside>
 
-        {/* LEFT SIDEBAR */}
+      <section className="donor-main">
+        <form className="donor-form" onSubmit={handleSubmit} noValidate>
+          <div className="form-heading">
+            <span className="eyebrow">MAKE A CONTRIBUTION</span>
+            <h1>Support the future of IISc.</h1>
+            <p>Your contribution helps support research, education and meaningful initiatives at IISc.</p>
+          </div>
 
-        <aside className="sidebar">
-          <div>
-            <div className="brand">
-              <div className="brand-icon">
-                <Landmark size={24} />
+          <div className="form-columns">
+            <section className="form-section personal-section">
+              <div className="section-heading"><span className="section-icon"><Users size={17} /></span><div><h2>Donor information</h2><p>Tell us a little about yourself.</p></div></div>
+
+              <label className="field"><span>Full name <b>*</b></span><input value={form.name} onChange={(e) => update("name", e.target.value)} placeholder="Enter your full name" autoComplete="name" />{errors.name && <small className="field-error">{errors.name}</small>}</label>
+              <div className="field-row">
+                <label className="field"><span>Email address <b>*</b></span><input type="email" value={form.email} onChange={(e) => update("email", e.target.value)} placeholder="name@example.com" autoComplete="email" />{errors.email && <small className="field-error">{errors.email}</small>}</label>
+                <label className="field"><span>Mobile number <b>*</b></span><input type="tel" value={form.phone} onChange={(e) => update("phone", e.target.value)} placeholder="10-digit mobile number" maxLength={10} autoComplete="tel" />{errors.phone && <small className="field-error">{errors.phone}</small>}</label>
               </div>
-              <div>
-                <h2>IISc Giving</h2>
-                <span>INDIAN INSTITUTE OF SCIENCE</span>
+              <label className="field"><span>Address</span><input value={form.address} onChange={(e) => update("address", e.target.value)} placeholder="Enter your address" autoComplete="street-address" /></label>
+
+              <div className="inline-question"><span>Are you an alumnus of IISc?</span><div className="radio-options"><label><input type="radio" name="isAlumni" checked={form.isAlumni === "yes"} onChange={() => update("isAlumni", "yes")} /> Yes</label><label><input type="radio" name="isAlumni" checked={form.isAlumni === "no"} onChange={() => update("isAlumni", "no")} /> No</label></div></div>
+              {form.isAlumni === "yes" && <div className="field-row alumni-fields"><label className="field"><span>Department</span><select value={form.department} onChange={(e) => update("department", e.target.value)}><option value="">-- Select Department --</option>{departmentOptions.map((department) => <option key={department} value={department}>{department}</option>)}</select></label><label className="field"><span>Year of graduation</span><select value={form.graduationYear} onChange={(e) => update("graduationYear", e.target.value)}><option value="">-- Select Year --</option>{graduationYears.map((year) => <option key={year} value={String(year)}>{year}</option>)}</select></label></div>}
+              <label className="field remarks-field"><span>Notes / remarks {form.donationType === "odaa" || form.donationType === "corpus" ? <b>*</b> : null}</span><textarea value={form.remarks} onChange={(e) => update("remarks", e.target.value)} placeholder={form.donationType === "odaa" ? "Add details about the project or purpose of your gift" : form.donationType === "reunion" ? "Add any registration or reunion-related notes" : "Add any designation or instructions for your contribution"} rows={2} />{errors.remarks && <small className="field-error">{errors.remarks}</small>}</label>
+            </section>
+
+            <section className="form-section contribution-section">
+              <div className="section-heading"><span className="section-icon"><HeartHandshake size={18} /></span><div><h2>Your contribution</h2><p>Choose where and how you would like to give.</p></div></div>
+
+              <div className="field donation-type-field">
+                <span className="field-label">Donation category <b>*</b></span>
+                <div className="category-options" role="radiogroup" aria-label="Donation category">
+                  <label className={form.donationType === "odaa" ? "selected" : ""}>
+                    <input type="radio" name="donationType" value="odaa" checked={form.donationType === "odaa"} onChange={() => update("donationType", "odaa")} />
+                    <HeartHandshake size={17} /><span><strong>Donation to ODAA Projects</strong><small>Support a specific initiative</small></span>
+                  </label>
+                  <label className={form.donationType === "reunion" ? "selected" : ""}>
+                    <input type="radio" name="donationType" value="reunion" checked={form.donationType === "reunion"} onChange={() => update("donationType", "reunion")} />
+                    <GraduationCap size={17} /><span><strong>Alumni Reunion 2026</strong><small>Contribute towards the reunion</small></span>
+                  </label>
+                  <label className={form.donationType === "corpus" ? "selected" : ""}>
+                    <input type="radio" name="donationType" value="corpus" checked={form.donationType === "corpus"} onChange={() => update("donationType", "corpus")} />
+                    <Landmark size={17} /><span><strong>Donation to Institute Corpus</strong><small>Support the Institute's corpus</small></span>
+                  </label>
+                </div>
+                {errors.donationType && <small className="field-error">{errors.donationType}</small>}
               </div>
-            </div>
 
-            <div className="sidebar-intro">
-              <span className="eyebrow">YOUR GIVING JOURNEY</span>
-              <h1>Make a difference. Shape the future.</h1>
-              <p>
-                Your contribution helps support research,
-                education and meaningful initiatives at IISc.
-              </p>
-            </div>
+              {form.donationType === "odaa" && <>
+                <label className="field conditional-donation-field"><span>Project you wish to support <b>*</b></span>
+                  <select value={form.project} onChange={(e) => update("project", e.target.value)}><option value="">-- Select Project --</option>{projectOptions.map((project) => <option key={project} value={project}>{project}</option>)}</select>
+                  {errors.project && <small className="field-error">{errors.project}</small>}
+                </label>
+                <label className="field amount-field"><span>Donation amount <b>*</b></span><div className="amount-input-wrap"><IndianRupee size={17} /><input type="number" min="1" step="1" value={form.amount} onChange={(e) => update("amount", e.target.value)} placeholder="Amount in INR" /><small>INR</small></div>{errors.amount && <small className="field-error">{errors.amount}</small>}</label>
+                <p className="donation-helper">Donations under INR 1,000 will be acknowledged on email; no formal receipt will be issued for it.</p>
+                <p className="required-remark">* Please include project-specific details in the Notes / remarks field below.</p>
+                <p className="donation-helper">For projects not listed, please write to <a href="mailto:office.odaa@iisc.ac.in">office.odaa@iisc.ac.in</a>.</p>
+              </>}
 
-            <div className="sidebar-steps">
-              {steps.map((item, index) => {
-                const number = index + 1;
-                const active = step === number;
-                const completed = step > number;
+              {form.donationType === "reunion" && <>
+                <div className="reunion-rate">Registration per head: <strong>INR 2,000</strong> <span>(inclusive of 18% GST)</span></div>
+                <label className="field conditional-donation-field"><span>Number of registrations <b>*</b></span>
+                  <select value={form.reunionHeads} onChange={(e) => { const heads = e.target.value; const total = heads ? String(Number(heads) * 2000) : ""; setForm((current) => ({ ...current, reunionHeads: heads, amount: total, requires80G: Number(total) > 10000 ? current.requires80G : "", pan: Number(total) > 10000 ? current.pan : "" })); setErrors((current) => ({ ...current, reunionHeads: "", requires80G: "", pan: "" })); }}><option value="">-- Select number of registrations --</option>{Array.from({length: 10}, (_, i) => i + 1).map((n) => <option key={n} value={String(n)}>{n} {n === 1 ? "person" : "people"} — ₹{(n * 2000).toLocaleString("en-IN")}</option>)}</select>
+                  {errors.reunionHeads && <small className="field-error">{errors.reunionHeads}</small>}
+                </label>
+                <div className="field amount-field"><span>Total contribution <b>*</b></span><div className="amount-input-wrap"><IndianRupee size={17} /><input type="text" value={form.amount ? Number(form.amount).toLocaleString("en-IN") : ""} placeholder="Calculated from registrations" readOnly /><small>INR</small></div>{errors.amount && <small className="field-error">{errors.amount}</small>}</div>
+              </>}
 
-                return (
-                  <div
-                    key={item.title}
-                    className={`sidebar-step ${active ? "active" : ""} ${completed ? "completed" : ""}`}
-                  >
-                    <div className="step-number">
-                      {completed ? <Check size={15} /> : `0${number}`}
-                    </div>
-                    <div>
-                      <strong>{item.title}</strong>
-                      <span>{item.subtitle}</span>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+              {form.donationType === "corpus" && <>
+                <label className="field amount-field"><span>Donation amount <b>*</b></span><div className="amount-input-wrap"><IndianRupee size={17} /><input type="number" min="1" step="1" value={form.amount} onChange={(e) => update("amount", e.target.value)} placeholder="Amount in INR" /><small>INR</small></div>{errors.amount && <small className="field-error">{errors.amount}</small>}</label>
+                <p className="donation-helper">Donations under INR 1000 will be acknowledged on email; no formal receipt will be issued for it.</p>
+                <p className="required-remark">* Include any designation or contribution details in the Notes / remarks field.</p>
+              </>}
+
+              {show80GOptions && <>
+                <div className="inline-question receipt-question"><span>Would you like to obtain a Section 80G receipt?</span><div className="radio-options"><label><input type="radio" name="requires80G" checked={form.requires80G === "yes"} onChange={() => update("requires80G", "yes")} /> Yes</label><label><input type="radio" name="requires80G" checked={form.requires80G === "no"} onChange={() => update("requires80G", "no")} /> No</label></div></div>
+                {errors.requires80G && <small className="field-error">{errors.requires80G}</small>}
+                {form.requires80G === "yes" && <label className="field"><span>PAN number <b>*</b></span><input value={form.pan} onChange={(e) => update("pan", e.target.value.toUpperCase())} placeholder="ABCDE1234F" maxLength={10} />{errors.pan && <small className="field-error">{errors.pan}</small>}</label>}
+              </>}
+            </section>
           </div>
 
-          
-          <div className="sidebar-footer">
-            <div className="support-card-heading">
-              <div className="support-icon">
-                <Mail size={17} />
-              </div>
-              <div>
-                <strong>Need assistance?</strong>
-                <p>We're here to help.</p>
-              </div>
-            </div>
-
-            <div className="support-contact-item">
-              <strong>Email support</strong>
-              <p>Contact the IISc giving team for assistance.</p>
-              <a href="mailto:office.odaa@iisc.ac.in">
-                office.odaa@iisc.ac.in
-              </a>
-            </div>
-
-            <div className="support-copyright">
-              © Indian Institute of Science
-            </div>
+          <div className="form-bottom">
+            <p>For assistance, contact <a href="mailto:office.odaa@iisc.ac.in">office.odaa@iisc.ac.in</a>.</p>
+            <button className="submit-button" type="submit"><CreditCard size={16} /> Review donation details</button>
+            <small className="payment-note">Payment processing is handled through the official IISc payment system.</small>
           </div>
-
-        </aside>
-
-        {/* MAIN CONTENT */}
-
-        <section className="content-panel">
-
-          <div className="content-top">
-            <div className="progress-heading">
-              <span>STEP 0{step} / 05</span>
-              <span>{Math.round(step / 5 * 100)}% COMPLETE</span>
-            </div>
-            <div className="progress-track">
-              <div
-                className="progress-fill"
-                style={{ width: `${step / 5 * 100}%` }}
-              />
-            </div>
-          </div>
-
-          <div className="question-container" key={step}>
-
-            {/* STEP 1: ABOUT YOU */}
-
-            {step === 1 && (
-              <>
-                <div className="question-icon">
-                  <UserRound size={25} />
-                </div>
-                <span className="eyebrow">STEP 01 · ABOUT YOU</span>
-                <h1>Let's get to know you.</h1>
-                <p className="question-description">
-                  Tell us how you're connected to IISc and
-                  share a few details about yourself.
-                </p>
-
-                <h3 className="section-heading">
-                  How are you connected to IISc?
-                </h3>
-
-                <div className="option-grid relationship-grid">
-                  {relationships.map(item => {
-                    const Icon = item.icon;
-
-                    return (
-                      <button
-                        type="button"
-                        key={item.id}
-                        className={`option-card ${form.relationship === item.id ? "selected" : ""}`}
-                        onClick={() => update("relationship", item.id)}
-                      >
-                        <div className="option-icon">
-                          <Icon size={22} />
-                        </div>
-                        <div className="option-radio">
-                          {form.relationship === item.id && <Check size={12} />}
-                        </div>
-                        <strong>{item.title}</strong>
-                        <span>{item.description}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="form-fields personal-fields">
-                  <h3 className="section-heading">
-                    Your personal information
-                  </h3>
-
-                  <div className="field">
-                    <label>Full name <span>*</span></label>
-                    <input
-                      value={form.name}
-                      onChange={e => update("name", e.target.value)}
-                      placeholder="Enter your full name"
-                    />
-                  </div>
-
-                  {isOrganisation && (
-                    <div className="field">
-                      <label>Organisation name <span>*</span></label>
-                      <input
-                        value={form.organisationName}
-                        onChange={e => update("organisationName", e.target.value)}
-                        placeholder="Enter organisation name"
-                      />
-                    </div>
-                  )}
-
-                  <div className="form-grid">
-                    <div className="field">
-                      <label>Email address <span>*</span></label>
-                      <input
-                        type="email"
-                        value={form.email}
-                        onChange={e => update("email", e.target.value)}
-                        placeholder="name@example.com"
-                      />
-                    </div>
-
-                    <div className="field">
-                      <label>Mobile number <span>*</span></label>
-                      <input
-                        type="tel"
-                        inputMode="numeric"
-                        maxLength={10}
-                        value={form.phone}
-                        onChange={e =>
-                          update("phone", e.target.value.replace(/\D/g, ""))
-                        }
-                        placeholder="10-digit mobile number"
-                      />
-                    </div>
-                  </div>
-
-                  {isAlumni && (
-                    <div className="conditional-panel">
-                      <div className="conditional-heading">
-                        <GraduationCap size={20} />
-                        <div>
-                          <strong>Alumni information</strong>
-                          <span>Tell us about your time at IISc.</span>
-                        </div>
-                      </div>
-
-                      <div className="form-grid">
-                        <div className="field">
-                          <label>Department / Centre <span>*</span></label>
-                          <input
-                            value={form.department}
-                            onChange={e => update("department", e.target.value)}
-                            placeholder="Your department"
-                          />
-                        </div>
-
-                        <div className="field">
-                          <label>Graduation year <span>*</span></label>
-                          <input
-                            type="number"
-                            min="1900"
-                            max={new Date().getFullYear()}
-                            value={form.graduationYear}
-                            onChange={e => update("graduationYear", e.target.value)}
-                            placeholder="e.g. 2022"
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </>
-            )}
-
-            {/* STEP 2: CHOOSE YOUR CAUSE */}
-
-            {step === 2 && (
-              <>
-                <div className="question-icon">
-                  <HeartHandshake size={25} />
-                </div>
-                <span className="eyebrow">STEP 02 · CHOOSE YOUR CAUSE</span>
-                <h1>What would you like to support?</h1>
-                <p className="question-description">
-                  Select a donation category and choose a specific
-                  project where applicable.
-                </p>
-
-                <h3 className="section-heading">
-                  Select donation category
-                </h3>
-
-                <div className="donation-grid">
-                  {categories.map(item => {
-                    const Icon = item.icon;
-
-                    return (
-                      <button
-                        type="button"
-                        key={item.id}
-                        className={`donation-card ${form.donationType === item.id ? "selected" : ""}`}
-                        onClick={() => {
-                          setForm(previous => ({
-                            ...previous,
-                            donationType: item.id,
-                            project: item.id === "odaa" ? previous.project : "",
-                          }));
-                          setError("");
-                          setReviewed(false);
-                        }}
-                      >
-                        <div className="option-icon">
-                          <Icon size={23} />
-                        </div>
-
-                        <div className="option-radio">
-                          {form.donationType === item.id && <Check size={12} />}
-                        </div>
-
-                        <strong>{item.title}</strong>
-                        <span>{item.description}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {isODAA && (
-                  <div className="field project-field">
-                    <label>Select your project <span>*</span></label>
-                    <select
-                      value={form.project}
-                      onChange={e => update("project", e.target.value)}
-                    >
-                      <option value="">-- Select Project --</option>
-                      {projects.map(project => (
-                        <option key={project} value={project}>
-                          {project}
-                        </option>
-                      ))}
-                    </select>
-                    <span className="field-hint">
-                      Choose one of the available IISc projects.
-                    </span>
-                  </div>
-                )}
-
-                {form.donationType && !isODAA && (
-                  <div className="selection-confirmation">
-                    <Check size={17} />
-                    <div>
-                      <strong>Category selected</strong>
-                      <span>
-                        No additional project selection is required.
-                      </span>
-                    </div>
-                  </div>
-                )}
-              </>
-            )}
-
-            {/* STEP 3: CONTRIBUTION AMOUNT */}
-
-            {step === 3 && (
-              <>
-                <div className="question-icon">
-                  <IndianRupee size={25} />
-                </div>
-                <span className="eyebrow">STEP 03 · YOUR CONTRIBUTION</span>
-                <h1>Every contribution matters.</h1>
-                <p className="question-description">
-                  Choose how much you would like to contribute.
-                  Every contribution supports the cause you selected.
-                </p>
-
-                <div className="selected-cause">
-                  <span>YOUR SELECTED CAUSE</span>
-                  <strong>{selectedCategory?.title}</strong>
-                  {isODAA && <small>{form.project}</small>}
-                </div>
-
-                <h3 className="section-heading">
-                  Select your contribution amount
-                </h3>
-
-                <div className="amount-grid">
-                  {amounts.map(amount => (
-                    <button
-                      type="button"
-                      key={amount}
-                      className={`amount-card ${form.amount === amount ? "selected" : ""}`}
-                      onClick={() => {
-                        update("amount", amount);
-                        update("customAmount", "");
-                      }}
-                    >
-                      ₹{Number(amount).toLocaleString("en-IN")}
-                      {form.amount === amount && <Check size={14} />}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="field custom-amount">
-                  <label>Or enter a custom amount (INR)</label>
-                  <div className="currency-input">
-                    <span>₹</span>
-                    <input
-                      type="number"
-                      min="1"
-                      value={form.customAmount}
-                      onChange={e => {
-                        update("customAmount", e.target.value);
-                        update("amount", "custom");
-                      }}
-                      placeholder="Enter your amount"
-                    />
-                  </div>
-                </div>
-
-                <div className="contribution-summary">
-                  <span>Your contribution</span>
-                  <strong>
-                    ₹{(Number.isFinite(finalAmount) ? finalAmount : 0).toLocaleString("en-IN")}
-                  </strong>
-                </div>
-              </>
-            )}
-
-            {/* STEP 4: TAX AND RECEIPT */}
-
-            {step === 4 && (
-              <>
-                <div className="question-icon">
-                  <Receipt size={25} />
-                </div>
-                <span className="eyebrow">STEP 04 · TAX & RECEIPT</span>
-                <h1>Would you like an 80G receipt?</h1>
-                <p className="question-description">
-                  Select your receipt preference. IISc will determine
-                  the applicable documentation requirements.
-                </p>
-
-                <div className="option-grid">
-                  <button
-                    type="button"
-                    className={`option-card ${form.requires80G === "yes" ? "selected" : ""}`}
-                    onClick={() => update("requires80G", "yes")}
-                  >
-                    <div className="option-icon"><FileCheck size={22} /></div>
-                    <div className="option-radio">
-                      {form.requires80G === "yes" && <Check size={12} />}
-                    </div>
-                    <strong>Yes, I need a receipt</strong>
-                    <span>I would like to provide the applicable tax details.</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    className={`option-card ${form.requires80G === "no" ? "selected" : ""}`}
-                    onClick={() => {
-                      setForm(previous => ({
-                        ...previous,
-                        requires80G: "no",
-                        pan: "",
-                      }));
-                      setError("");
-                    }}
-                  >
-                    <div className="option-icon"><Heart size={22} /></div>
-                    <div className="option-radio">
-                      {form.requires80G === "no" && <Check size={12} />}
-                    </div>
-                    <strong>No, thank you</strong>
-                    <span>I don't require an 80G receipt.</span>
-                  </button>
-                </div>
-
-                {form.requires80G === "yes" && (
-                  <div className="conditional-panel">
-                    <div className="conditional-heading">
-                      <ShieldCheck size={20} />
-                      <div>
-                        <strong>PAN information</strong>
-                        <span>Enter the applicable PAN details.</span>
-                      </div>
-                    </div>
-
-                    <div className="field">
-                      <label>PAN number <span>*</span></label>
-                      <input
-                        maxLength={10}
-                        value={form.pan}
-                        onChange={e =>
-                          update("pan", e.target.value.toUpperCase())
-                        }
-                        placeholder="ABCDE1234F"
-                      />
-                      <span className="field-hint">
-                        Format: 5 letters, 4 digits, 1 letter.
-                      </span>
-                    </div>
-                  </div>
-                )}
-
-                <div className="helper-note">
-                  <ShieldCheck size={17} />
-                  Please verify receipt eligibility and requirements with IISc.
-                </div>
-              </>
-            )}
-
-            {/* STEP 5: REVIEW */}
-
-            {step === 5 && (
-              <>
-                <div className="question-icon">
-                  <Sparkles size={25} />
-                </div>
-                <span className="eyebrow">STEP 05 · FINAL REVIEW</span>
-                <h1>Looking good, {firstName || "there"}.</h1>
-                <p className="question-description">
-                  Review all your information before proceeding.
-                </p>
-
-                <div className="review-card">
-
-                  <div className="review-heading">
-                    <strong>Personal information</strong>
-                    <button onClick={() => editStep(1)}>Edit</button>
-                  </div>
-
-                  <div className="review-row">
-                    <span>Name</span><strong>{form.name}</strong>
-                  </div>
-                  <div className="review-row">
-                    <span>Email</span><strong>{form.email}</strong>
-                  </div>
-                  <div className="review-row">
-                    <span>Mobile</span><strong>{form.phone}</strong>
-                  </div>
-                  <div className="review-row">
-                    <span>Relationship</span>
-                    <strong>{relationships.find(r => r.id === form.relationship)?.title}</strong>
-                  </div>
-
-                  {isAlumni && (
-                    <>
-                      <div className="review-row">
-                        <span>Department</span><strong>{form.department}</strong>
-                      </div>
-                      <div className="review-row">
-                        <span>Graduation year</span><strong>{form.graduationYear}</strong>
-                      </div>
-                    </>
-                  )}
-
-                  {isOrganisation && (
-                    <div className="review-row">
-                      <span>Organisation</span><strong>{form.organisationName}</strong>
-                    </div>
-                  )}
-
-                  <div className="review-heading">
-                    <strong>Donation information</strong>
-                    <button onClick={() => editStep(2)}>Edit</button>
-                  </div>
-
-                  <div className="review-row">
-                    <span>Category</span><strong>{selectedCategory?.title}</strong>
-                  </div>
-
-                  {isODAA && (
-                    <div className="review-row">
-                      <span>Project</span><strong>{form.project}</strong>
-                    </div>
-                  )}
-
-                  <div className="review-heading">
-                    <strong>Contribution & receipt</strong>
-                    <button onClick={() => editStep(3)}>Edit</button>
-                  </div>
-
-                  <div className="review-row">
-                    <span>Amount</span>
-                    <strong>₹{finalAmount.toLocaleString("en-IN")}</strong>
-                  </div>
-                  <div className="review-row">
-                    <span>80G receipt</span>
-                    <strong>{form.requires80G === "yes" ? "Requested" : "Not required"}</strong>
-                  </div>
-
-                  {form.requires80G === "yes" && (
-                    <div className="review-row">
-                      <span>PAN</span><strong>{form.pan}</strong>
-                    </div>
-                  )}
-
-                  {form.remarks && (
-                    <div className="review-row">
-                      <span>Remarks</span><strong>{form.remarks}</strong>
-                    </div>
-                  )}
-
-                  <div className="review-total">
-                    <span>Total contribution</span>
-                    <strong>₹{finalAmount.toLocaleString("en-IN")}</strong>
-                  </div>
-                </div>
-
-                <div className="helper-note">
-                  <ShieldCheck size={17} />
-                  Your details are ready for review. Payment is handled separately by IISc.
-                </div>
-
-                {reviewed && (
-                  <div className="selection-confirmation">
-                    <Check size={18} />
-                    <div>
-                      <strong>Review completed</strong>
-                      <span>
-                        This prototype has not submitted your information or initiated payment.
-                      </span>
-                    </div>
-                  </div>
-                )}
-              </>
-            )}
-
-          </div>
-
-          {error && (
-            <div className="error-message" role="alert">
-              {error}
-            </div>
-          )}
-
-          <div className="navigation">
-            <button
-              className="back-button"
-              onClick={back}
-              disabled={step === 1}
-            >
-              <ArrowLeft size={17} /> Go back
-            </button>
-
-            <button
-              className="continue-button"
-              onClick={() => {
-                if (step === 5) {
-                  setReviewed(true);
-                } else {
-                  next();
-                }
-              }}
-            >
-              {step === 5 ? "Confirm review" : "Continue"}
-              {step === 5 ? <Check size={17} /> : <ArrowRight size={17} />}
-            </button>
-          </div>
-
-          <p className="content-footer">
-            A simple and secure way to support IISc.
-          </p>
-        </section>
-      </div>
+        </form>
+      </section>
     </main>
   );
 }

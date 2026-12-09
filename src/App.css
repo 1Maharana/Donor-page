@@ -1,2138 +1,300 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap');
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{font-family:'Roboto',Arial,sans-serif;color:#1d1d1d;background:#f5f5f5;font-synthesis:none;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+html,body,#root{width:100%;min-height:100%;margin:0}
+body{min-width:320px;background:#f5f5f5}
+button,input,select,textarea{font:inherit}
+.donor-page{width:100%;height:100vh;min-height:650px;display:grid;grid-template-columns:minmax(235px,18.5%) minmax(0,1fr);overflow:hidden;background:#f5f5f5}
+.promo-panel{position:relative;min-width:0;height:100%;overflow:hidden;background:#1d1d1d;color:#fff}
+.promo-slide{position:absolute;inset:0;background-position:center;background-size:cover;opacity:0;transform:scale(1.035);transition:opacity 1s ease,transform 6s ease}
+.promo-slide.active{opacity:1;transform:scale(1)}
+.promo-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.06) 15%,rgba(0,0,0,.18) 43%,rgba(0,0,0,.82) 100%)}
+.promo-copy{position:absolute;left:30px;right:25px;bottom:105px;z-index:2}
+.promo-kicker{display:block;margin-bottom:14px;color:#e1e8e5;font-size:9px;font-weight:700;letter-spacing:2px}
+.promo-copy h2{max-width:300px;margin:0 0 10px;font-size:clamp(22px,2.2vw,34px);line-height:1.12;font-weight:600;letter-spacing:-.7px}
+.promo-copy p{max-width:270px;margin:0;color:rgba(255,255,255,.82);font-size:12px;line-height:1.6}
+.promo-controls{position:absolute;z-index:3;left:24px;right:24px;bottom:68px;display:flex;align-items:center;justify-content:space-between}
+.promo-controls>button{width:30px;height:30px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(0,0,0,.15);color:white;cursor:pointer}
+.promo-dots{display:flex;align-items:center;gap:8px}
+.promo-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer}
+.promo-dots button.active{width:20px;border-radius:8px;background:#fff}
+.promo-project-link{position:absolute;z-index:3;left:24px;right:24px;bottom:20px;min-height:38px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(255,255,255,.7);border-radius:3px;color:#fff;text-decoration:none;font-size:11px;font-weight:600;backdrop-filter:blur(5px)}
+.promo-project-link:hover{background:rgba(255,255,255,.14)}
+.donor-main{height:100vh;min-height:650px;min-width:0;display:flex;flex-direction:column;padding:0 clamp(28px,4vw,68px);overflow-y:auto}
+.donor-header{height:78px;flex:0 0 78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dfe2df}
+.odaa-brand{display:flex;align-items:center;gap:13px;color:inherit;text-decoration:none}
+.odaa-brand img{width:104px;height:54px;object-fit:contain;object-position:left center}
+.odaa-brand span{display:flex;flex-direction:column;gap:5px}
+.odaa-brand strong{font-size:11px;font-weight:600;letter-spacing:.35px}
+.odaa-brand small{color:#777f7a;font-size:8px;letter-spacing:.7px}
+.header-label{display:flex;align-items:center;gap:8px;color:#1b384c;font-size:10px;font-weight:700;letter-spacing:1.2px}
+.header-dot{width:7px;height:7px;border-radius:50%;background:#1b384c}
+.donor-form{width:100%;max-width:1120px;margin:0 auto;padding:19px 0 10px;flex:1;display:flex;flex-direction:column}
+.form-heading{text-align:center;margin:0 0 18px}
+.eyebrow{color:#1b384c;font-size:9px;font-weight:700;letter-spacing:2px}
+.form-heading h1{margin:7px 0 5px;color:#1d1d1d;font-size:clamp(24px,2.3vw,34px);font-weight:600;letter-spacing:-.8px;line-height:1.15}
+.form-heading p{margin:0;color:#6c7470;font-size:11px;line-height:1.5}
+.form-columns{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,3vw,46px);flex:1;min-height:0}
+.form-section{min-width:0;padding:16px 18px 10px;background:#fff;border:1px solid #e0e3e1;border-radius:4px;box-shadow:0 4px 18px rgba(20,35,28,.025)}
+.section-heading{display:flex;align-items:center;gap:11px;margin-bottom:15px}
+.section-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;background:#e9eff2;color:#1b384c;border-radius:3px}
+.section-heading h2{margin:0 0 3px;font-size:13px;font-weight:700;color:#1d1d1d}
+.section-heading p{margin:0;color:#7b827e;font-size:10px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0;margin:0 0 11px;color:#262626;font-size:10px;font-weight:600}
+.field>span,.field-label{color:#262626;font-size:10px;font-weight:700}
+.field b,.field-label b{color:#b33b32}
+.field input:not([type="radio"]),.field select,.field textarea{width:100%;min-width:0;height:36px;padding:0 11px;border:1px solid #d8ddda;border-radius:3px;background:#fff;color:#1d1d1d;font-size:11px;font-weight:400;outline:none;transition:border-color .15s,box-shadow .15s}
+.field textarea{height:auto;min-height:52px;padding:9px 11px;resize:vertical}
+.field input:not([type="radio"])::placeholder,.field textarea::placeholder{color:#a0a6a2}
+.field input:not([type="radio"]):focus,.field select:focus,.field textarea:focus{border-color:#1b384c;box-shadow:0 0 0 2px rgba(27,56,76,.09)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field-error{color:#b33b32;font-size:9px;font-weight:400}
+.inline-question{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px;margin:1px 0 10px;padding:7px 0;border-top:1px solid #edf0ed;border-bottom:1px solid #edf0ed;color:#303632;font-size:10px;font-weight:600}
+.radio-options{display:flex;align-items:center;gap:13px;flex:0 0 auto}
+.radio-options label{display:flex;align-items:center;gap:4px;color:#5f6862;font-size:10px;font-weight:400;white-space:nowrap}
+input[type=radio]{accent-color:#1b384c}
+.alumni-fields{margin-top:0}
+.alumni-fields .field{margin-bottom:0}
+.category-options{display:grid;grid-template-columns:1fr;gap:6px;margin-top:2px}
+.category-options label{min-height:31px;display:flex;align-items:center;gap:9px;padding:6px 9px;border:1px solid #e0e4e1;border-radius:3px;background:#fff;color:#505a53;font-size:10px;font-weight:500;cursor:pointer;transition:.15s}
+.category-options label.selected{border-color:#1b384c;background:#edf2f5;color:#1b384c}
+.category-options input{accent-color:#1b384c;margin:0}
+.category-options svg{flex:0 0 auto}
+.donation-type-field{margin-bottom:10px}
+.amount-field{margin-top:10px}
+.amount-input-wrap{height:38px;display:flex;align-items:center;gap:8px;padding:0 10px;border:1px solid #d8ddda;border-radius:3px;background:#fff;color:#1b384c}
+.amount-input-wrap:focus-within{border-color:#1b384c;box-shadow:0 0 0 2px rgba(27,56,76,.09)}
+.amount-input-wrap input{height:34px;padding:0;border:0;box-shadow:none!important;outline:none;flex:1;min-width:0}
+.amount-input-wrap input::-webkit-inner-spin-button,.amount-input-wrap input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.amount-input-wrap input[type=number]{-moz-appearance:textfield}
+.amount-input-wrap small{color:#7b827e;font-size:9px}
+.receipt-question{margin:3px 0 9px}
+.form-bottom{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px 18px;padding:11px 0 2px}
+.form-bottom p{margin:0;color:#707873;font-size:9px;line-height:1.5}
+.form-bottom a,.donor-footer a{color:#1b384c;text-decoration:none;font-weight:600}
+.form-bottom a:hover,.donor-footer a:hover{text-decoration:underline}
+.submit-button{min-height:39px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 22px;border:1px solid #1b384c;border-radius:3px;background:#1b384c;color:#fff;font-size:11px;font-weight:700;cursor:pointer;transition:background .15s}
+.submit-button:hover{background:#142c3c}
+.payment-note{grid-column:1/-1;text-align:right;color:#8a918d;font-size:9px}
+.donor-footer{height:35px;flex:0 0 35px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #dfe2df;color:#8a918d;font-size:9px}
+@media(max-height:760px) and (min-width:901px){.donor-main{overflow-y:auto}.donor-form{padding-top:12px}.form-heading{margin-bottom:10px}.form-section{padding:11px 14px 8px}.section-heading{margin-bottom:10px}.field{margin-bottom:7px}.field input,.field select{height:32px}.inline-question{min-height:30px;margin-bottom:7px}.category-options{gap:4px}.category-options label{min-height:28px}.amount-input-wrap{height:34px}.amount-input-wrap input{height:30px}.form-bottom{padding-top:7px}}
+@media(max-width:900px){.donor-page{height:auto;min-height:100vh;grid-template-columns:190px minmax(0,1fr);overflow:visible}.promo-panel{position:sticky;top:0;height:100vh;min-height:650px}.donor-main{height:auto;min-height:100vh;overflow:visible;padding:0 22px}.form-columns{gap:14px}.form-section{padding:14px 12px}.field-row{grid-template-columns:1fr}.inline-question{align-items:flex-start;flex-direction:column}.radio-options{padding-left:2px}}
+@media(max-width:650px){.donor-page{display:flex;flex-direction:column}.promo-panel{position:relative;height:230px;min-height:230px;flex:none}.promo-copy{left:20px;bottom:58px}.promo-copy h2{max-width:290px;font-size:25px}.promo-copy p{font-size:11px}.promo-controls{left:18px;right:18px;bottom:16px}.promo-project-link{left:auto;right:18px;bottom:13px;width:auto;padding:0 12px;min-height:30px;font-size:9px}.donor-main{min-height:0;height:auto;padding:0 16px}.donor-header{height:66px;flex-basis:66px}.odaa-brand{gap:8px}.odaa-brand img{width:74px;height:44px}.odaa-brand strong{font-size:9px}.odaa-brand small{font-size:6px}.header-label{font-size:8px}.donor-form{padding-top:20px}.form-heading{margin-bottom:17px}.form-heading h1{font-size:27px}.form-columns{grid-template-columns:1fr;gap:12px}.form-section{padding:15px}.field-row{grid-template-columns:1fr 1fr}.inline-question{align-items:center;flex-direction:row}.form-bottom{grid-template-columns:1fr}.submit-button{width:100%}.payment-note{text-align:left}.donor-footer{margin-top:10px}}
+@media(max-width:390px){.field-row{grid-template-columns:1fr}.inline-question{align-items:flex-start;flex-direction:column}.header-label{letter-spacing:.5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
-/* =========================================
-   1. GLOBAL
-========================================= */
+/* =====================================================
+   DESKTOP ONE-VIEWPORT FIX — no website header/footer
+   Keep the complete donor form visible without page scroll.
+===================================================== */
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+}
+body { min-width: 320px; }
+.donor-page {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  grid-template-columns: clamp(220px, 19vw, 310px) minmax(0, 1fr);
+  overflow: hidden;
+}
+.donor-main {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  padding: 0 clamp(20px, 3vw, 48px);
+  overflow: hidden;
+}
+.donor-form {
+  width: 100%;
+  max-width: 1180px;
+  height: 100%;
+  min-height: 0;
+  padding: clamp(12px, 2vh, 22px) 0;
+  overflow: hidden;
+}
+.form-heading { flex: 0 0 auto; margin: 0 0 clamp(10px, 1.7vh, 18px); }
+.form-heading h1 { font-size: clamp(24px, 2.1vw, 33px); }
+.form-columns {
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(14px, 2.2vw, 32px);
+}
+.form-section { min-height: 0; padding: clamp(10px, 1.5vh, 16px) clamp(12px, 1.4vw, 19px); overflow: hidden; }
+.section-heading { margin-bottom: clamp(8px, 1.2vh, 14px); }
+.field { margin-bottom: clamp(5px, .9vh, 10px); gap: 4px; }
+.field input:not([type="radio"]), .field select { height: clamp(31px, 4vh, 36px); }
+.field textarea { min-height: 44px; max-height: 58px; }
+.field-row { gap: 9px; }
+.inline-question { min-height: 29px; margin: 0 0 7px; padding: 5px 0; }
+.category-options { gap: 4px; }
+.category-options label { min-height: clamp(27px, 3.6vh, 32px); padding: 4px 8px; }
+.amount-field { margin-top: 5px; }
+.amount-input-wrap { height: 34px; }
+.amount-input-wrap input { height: 30px; }
+.receipt-question { margin: 2px 0 6px; }
+.form-bottom { flex: 0 0 auto; padding: clamp(7px, 1.2vh, 12px) 0 0; }
+.submit-button { min-height: 36px; }
+.payment-note { font-size: 8px; }
 
-:root {
-  font-family: 'DM Sans', sans-serif;
-  color: #222521;
-  background: #f7f8f5;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-
-  --green: #27765e;
-  --green-dark: #1e5d49;
-  --green-light: #edf5f0;
-  --border: #e8e9e5;
-  --muted: #888d88;
-  --text: #222521;
+/* Short desktop/laptop viewports: tighten spacing instead of scrolling. */
+@media (min-width: 901px) and (max-height: 820px) {
+  .donor-form { padding-top: 9px; padding-bottom: 9px; }
+  .form-heading { margin-bottom: 8px; }
+  .form-heading h1 { margin: 4px 0; font-size: clamp(22px, 2vw, 29px); }
+  .form-heading p { font-size: 10px; }
+  .form-section { padding: 9px 12px 7px; }
+  .section-heading { margin-bottom: 7px; }
+  .section-icon { width: 29px; height: 29px; flex-basis: 29px; }
+  .field { margin-bottom: 5px; gap: 3px; }
+  .field>span, .field-label { font-size: 9px; }
+  .field input:not([type="radio"]), .field select { height: 29px; font-size: 10px; }
+  .field textarea { min-height: 38px; max-height: 44px; }
+  .inline-question { min-height: 26px; margin-bottom: 5px; font-size: 9px; }
+  .radio-options label { font-size: 9px; }
+  .category-options label { min-height: 25px; font-size: 9px; }
+  .amount-input-wrap { height: 30px; }
+  .amount-input-wrap input { height: 26px; }
+  .form-bottom { padding-top: 5px; }
+  .form-bottom p, .payment-note { font-size: 8px; }
+  .submit-button { min-height: 32px; }
 }
 
-* {
+/* Smaller screens: allow natural document scrolling for accessibility. */
+@media (max-width: 900px) {
+  html, body, #root { height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; }
+  .donor-page { height: auto; min-height: 100vh; display: grid; grid-template-columns: 190px minmax(0, 1fr); overflow: visible; }
+  .donor-main { height: auto; min-height: 100vh; overflow: visible; padding: 18px 20px; }
+  .donor-form { height: auto; min-height: 0; overflow: visible; padding: 0; }
+  .form-columns { flex: none; min-height: 0; }
+  .form-section { overflow: visible; }
+}
+@media (max-width: 650px) {
+  .donor-page { display: flex; flex-direction: column; }
+  .promo-panel { height: 220px; min-height: 220px; }
+  .donor-main { min-height: 0; padding: 18px 15px; }
+  .form-columns { grid-template-columns: 1fr; gap: 12px; }
+  .form-section { padding: 15px; }
+  .field-row { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 390px) { .field-row { grid-template-columns: 1fr; } }
+
+
+/* Donation type radio controls: keep the native selection visible and correctly sized. */
+.category-options label { position:relative; min-height:54px; gap:12px; padding:9px 12px; }
+.category-options label > input[type="radio"] {
+  appearance:none; -webkit-appearance:none; flex:0 0 17px; width:17px; height:17px;
+  min-width:17px; margin:0; padding:0; border:1.5px solid #78858c; border-radius:50%;
+  background:#fff; box-shadow:none; cursor:pointer;
+}
+.category-options label > input[type="radio"]:checked { border:5px solid #1b384c; background:#fff; }
+.category-options label > input[type="radio"]:focus-visible { outline:2px solid #1b384c; outline-offset:3px; }
+.category-options label > span { display:flex; flex-direction:column; gap:3px; flex:1; }
+.category-options label strong { color:#262626; font-size:11px; font-weight:700; }
+.category-options label small { color:#747d78; font-size:9px; font-weight:400; }
+.category-options label.selected { border-color:#1b384c; background:#edf2f5; }
+.category-options label.selected strong { color:#1b384c; }
+.category-options label > svg { color:#1b384c; margin-left:auto; }
+.donation-helper { margin:3px 0 8px; color:#69736e; font-size:9px; line-height:1.45; }
+.donation-helper a { color:#1b384c; font-weight:600; text-decoration:none; }
+.required-remark { margin:3px 0 8px; color:#b33b32; font-size:9px; line-height:1.4; }
+.reunion-rate { margin:3px 0 9px; padding:9px 10px; background:#f5f5f5; color:#262626; font-size:10px; border-left:3px solid #1b384c; }
+.reunion-rate span { color:#69736e; }
+.conditional-donation-field { margin-top:8px; }
+.remarks-field { margin-top:6px; }
+.remarks-field textarea { min-height:48px; }
+@media (max-width:820px) { .category-options label { min-height:50px; } }
+
+/* Keep donation notes and the remarks field left-aligned within the contribution panel. */
+.donation-helper,
+.required-remark {
+  width: 100%;
+  text-align: left;
+  align-self: stretch;
+}
+.remarks-field {
+  width: 100%;
+  align-items: stretch;
+  text-align: left;
+}
+.remarks-field > span,
+.remarks-field textarea,
+.remarks-field .field-error {
+  width: 100%;
+  text-align: left;
+  align-self: stretch;
+}
+.remarks-field textarea {
   box-sizing: border-box;
 }
 
-html,
-body,
-#root {
-  width: 100%;
-  min-width: 320px;
-  min-height: 100%;
-  margin: 0;
-}
 
-body {
-  min-height: 100vh;
-  min-height: 100dvh;
-  overflow-x: hidden;
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 2px solid var(--green);
-  outline-offset: 3px;
-}
-
-#root {
-  max-width: none;
-  padding: 0;
-}
-
-/* =========================================
-   2. MAIN LAYOUT
-========================================= */
-
-.page-shell {
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding: 0;
-  background: #f7f8f5;
-}
-
-.donation-app {
-  display: grid;
-  grid-template-columns: minmax(280px, 25%) minmax(0, 75%);
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
-  background: #fff;
-  overflow: hidden;
-}
-
-/* =========================================
-   3. SIDEBAR
-========================================= */
-
-.sidebar {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100dvh;
-  min-height: 100vh;
-  padding: 42px clamp(24px, 3vw, 52px);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background: #fafaf8;
-  border-right: 1px solid var(--border);
-  overflow-y: auto;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.brand-icon {
-  width: 43px;
-  height: 43px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  background: #e7f0eb;
-  color: var(--green);
-}
-
-.brand h2 {
-  margin: 0 0 4px;
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.brand span {
-  display: block;
-  color: var(--muted);
-  font-size: 8px;
-  letter-spacing: 1.1px;
-}
-
-/* =========================================
-   4. SIDEBAR INTRO
-========================================= */
-
-.sidebar-intro {
-  margin-top: 65px;
-}
-
-.eyebrow {
-  color: var(--green);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.8px;
-}
-
-.sidebar-intro h1 {
-  margin: 17px 0 13px;
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(25px, 2.4vw, 34px);
-  font-weight: 500;
-  line-height: 1.3;
-  color: #183c30;
-}
-
-.sidebar-intro p {
-  margin: 0;
-  color: #777d77;
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-/* =========================================
-   5. FIVE-STEP PROGRESS TRACKER
-========================================= */
-
-.sidebar-steps {
-  display: flex;
-  flex-direction: column;
-  gap: 17px;
-  width: 100%;
-  margin-top: 48px;
-}
-
-.sidebar-step {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  min-height: 58px;
-  gap: 14px;
-  padding: 8px 0;
-  opacity: 0.55;
-  transition: opacity 0.2s ease;
-}
-
-.sidebar-step.active,
-.sidebar-step.completed {
-  opacity: 1;
-}
-
-/* Step title and subtitle on LEFT */
-
-.sidebar-step > div:last-child {
-  order: 1;
-  flex: 1;
-  min-width: 0;
-  text-align: left;
-}
-
-.sidebar-step strong,
-.sidebar-step span {
-  display: block;
-  text-align: left;
-}
-
-.sidebar-step strong {
-  color: #252a25;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.5;
-}
-
-.sidebar-step.active strong {
-  color: var(--green);
-}
-
-.sidebar-step span {
-  margin-top: 5px;
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.5;
-}
-
-/* Rounded-square number indicators on RIGHT */
-
-.step-number {
-  order: 2;
-  width: 38px;
-  height: 38px;
-  min-width: 38px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: 12px;
-
-  border: 1px solid #dedfdc;
-  border-radius: 10px;
-
-  background: #fff;
-  color: #737a73;
-  font-size: 11px;
-  font-weight: 600;
-
-  transition: all 0.2s ease;
-}
-
-.sidebar-step.active .step-number,
-.sidebar-step.completed .step-number {
-  color: #fff;
-  background: var(--green);
-  border-color: var(--green);
-}
-
-/* =========================================
-   6. SUPPORT PANEL
-========================================= */
-
-.sidebar-footer {
-  display: block;
-  width: 100%;
-  margin-top: 30px;
-  padding: 17px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: #fff;
-}
-
-.support-card-heading {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  margin-bottom: 16px;
-}
-
-.support-icon {
-  width: 35px;
-  height: 35px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9px;
-  background: var(--green-light);
-  color: var(--green);
-}
-
-.support-card-heading strong {
-  display: block;
-  color: #252a25;
-  font-size: 12px;
-}
-
-.support-card-heading p {
-  margin: 4px 0 0;
-  color: var(--muted);
-  font-size: 10px;
-}
-
-.support-contact-item {
-  padding: 14px 0;
-  border-top: 1px dotted #d9dcd7;
-}
-
-.support-contact-item > strong {
-  display: block;
-  margin-bottom: 5px;
-  color: #252a25;
-  font-size: 11px;
-}
-
-.support-contact-item p {
-  margin: 0 0 9px;
-  color: #858a84;
-  font-size: 10px;
-  line-height: 1.6;
-}
-
-.support-contact-item a {
-  color: var(--green);
-  font-size: 10px;
-  font-weight: 600;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-
-.support-contact-item a:hover {
-  text-decoration: underline;
-}
-
-.support-copyright {
-  padding-top: 12px;
-  border-top: 1px dotted #d9dcd7;
-  color: #999e98;
-  font-size: 9px;
-}
-
-/* =========================================
-   7. MAIN CONTENT PANEL
-========================================= */
-
-.content-panel {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-width: 0;
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding: 42px clamp(35px, 7vw, 120px) 25px;
-  background: #fff;
-}
-
-.content-top,
-.question-container,
-.navigation,
-.error-message {
-  width: 100%;
-  max-width: 850px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.progress-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-}
-
-.progress-track {
-  height: 3px;
-  margin-top: 12px;
-  overflow: hidden;
-  border-radius: 10px;
-  background: #edeeeb;
-}
-
-.progress-fill {
-  height: 100%;
-  border-radius: inherit;
-  background: var(--green);
-  transition: width 0.3s ease;
-}
-
-/* =========================================
-   8. STEP CONTENT
-========================================= */
-
-.question-container {
-  margin-top: auto;
-  margin-bottom: auto;
-  padding: 48px 0;
-  animation: appear 0.35s ease;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(9px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.question-icon {
-  width: 49px;
-  height: 49px;
-  display: grid;
-  place-items: center;
-  margin-bottom: 27px;
-  border-radius: 15px;
-  background: #edf4ef;
-  color: var(--green);
-}
-
-.question-container h1 {
-  margin: 13px 0;
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(27px, 3vw, 35px);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.6px;
-}
-
-.question-description {
-  max-width: 500px;
-  margin-bottom: 35px;
-  color: #858a85;
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-/* =========================================
-   9. SECTION HEADINGS
-========================================= */
-
-.section-heading {
-  margin: 8px 0 14px;
-  color: #292e29;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.personal-fields {
-  margin-top: 32px;
-}
-
-/* =========================================
-   10. OPTION CARDS
-========================================= */
-
-.option-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 13px;
-}
-
-.option-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-height: 155px;
-  padding: 18px;
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  background: #fff;
-  text-align: left;
-  transition: all 0.2s ease;
-}
-
-.option-card:hover {
-  transform: translateY(-2px);
-  border-color: #9bb9a9;
-}
-
-.option-card.selected {
-  border: 1.5px solid var(--green);
-  background: #f5faf6;
-  box-shadow: 0 0 0 3px rgba(39, 118, 94, 0.06);
-}
-
-.option-icon {
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  margin-bottom: 17px;
-  border-radius: 10px;
-  background: #f3f4f1;
-  color: #535d55;
-}
-
-.option-card.selected .option-icon {
-  background: #e2eee6;
-  color: var(--green);
-}
-
-.option-card strong {
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.option-card > span {
-  margin-top: 6px;
-  color: #91958f;
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-.option-radio {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 18px;
-  height: 18px;
-  display: grid;
-  place-items: center;
-  border: 1px solid #d9ddd8;
-  border-radius: 50%;
-}
-
-.option-card.selected .option-radio {
-  color: white;
-  background: var(--green);
-  border-color: var(--green);
-}
-
-/* =========================================
-   11. DONATION CATEGORY CARDS
-========================================= */
-
-.donation-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.donation-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-height: 145px;
-  padding: 18px;
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  background: #fff;
-  text-align: left;
-  transition: all 0.2s ease;
-}
-
-.donation-card:hover {
-  transform: translateY(-2px);
-  border-color: #9bb9a9;
-}
-
-.donation-card.selected {
-  border: 1.5px solid var(--green);
-  background: #f5faf6;
-  box-shadow: 0 0 0 3px rgba(39, 118, 94, 0.06);
-}
-
-.donation-card strong {
-  margin-top: 5px;
-  font-size: 13px;
-}
-
-.donation-card > span {
-  margin-top: 7px;
-  color: #888d88;
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-/* =========================================
-   12. FORM FIELDS
-========================================= */
-
-.form-fields {
-  display: flex;
-  flex-direction: column;
-  gap: 17px;
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-}
-
-.field label {
-  color: #303530;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.field label span {
-  color: #c15c4c;
-}
-
-.field input,
-.field select,
-.field textarea {
-  width: 100%;
-  border: 1px solid #e3e5e0;
-  border-radius: 9px;
-  background: #fff;
-  color: #252a25;
-  outline: none;
-  font-family: inherit;
-  font-size: 12px;
-  transition: all 0.2s ease;
-}
-
-.field input {
-  height: 46px;
-  padding: 0 14px;
-}
-
-.field select {
-  height: 46px;
-  padding: 0 14px;
-}
-
-.field textarea {
-  min-height: 85px;
-  padding: 13px;
-  resize: vertical;
-}
-
-.field input:focus,
-.field select:focus,
-.field textarea:focus {
-  border-color: var(--green);
-  box-shadow: 0 0 0 3px rgba(39, 118, 94, 0.08);
-}
-
-.field input::placeholder {
-  color: #adb1ac;
-}
-
-.field-hint {
-  display: block;
-  margin-top: 6px;
-  color: #929790;
-  font-size: 10px;
-  line-height: 1.5;
-}
-
-.optional {
-  color: #999;
-  font-size: 10px;
-  font-weight: 400;
-}
-
-/* =========================================
-   13. CONDITIONAL PANELS
-========================================= */
-
-.conditional-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding: 20px;
-  border: 1px solid #dce9df;
-  border-radius: 12px;
-  background: #f8fbf8;
-  animation: appear 0.3s ease;
-}
-
-.conditional-heading {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 2px;
-  color: var(--green);
-}
-
-.conditional-heading strong,
-.conditional-heading span {
-  display: block;
-}
-
-.conditional-heading strong {
-  color: #303b32;
-  font-size: 12px;
-}
-
-.conditional-heading span {
-  margin-top: 4px;
-  color: #8a928a;
-  font-size: 10px;
-}
-
-/* =========================================
-   14. PROJECT SELECTION
-========================================= */
-
-.project-field {
-  margin: 25px 0 10px;
-  animation: appear 0.3s ease;
-}
-
-.project-field select {
-  width: 100%;
-  height: 49px;
-  padding: 0 14px;
-  border: 1px solid #e3e5e0;
-  border-radius: 9px;
-  background: #fff;
-  color: #343a35;
-  font-family: inherit;
-  font-size: 13px;
-  outline: none;
-}
-
-.project-field select:focus {
-  border-color: var(--green);
-  box-shadow: 0 0 0 3px rgba(39, 118, 94, 0.08);
-}
-
-/* =========================================
-   15. SELECTION CONFIRMATION
-========================================= */
-
-.selection-confirmation {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  margin-top: 22px;
-  padding: 16px;
-  border: 1px solid #dce9df;
-  border-radius: 11px;
-  background: #f4f9f5;
-  color: var(--green);
-  animation: appear 0.3s ease;
-}
-
-.selection-confirmation strong,
-.selection-confirmation span {
-  display: block;
-}
-
-.selection-confirmation strong {
-  color: #304b3b;
-  font-size: 12px;
-}
-
-.selection-confirmation span {
-  margin-top: 5px;
-  color: #78877c;
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-/* =========================================
-   16. SELECTED CAUSE
-========================================= */
-
-.selected-cause {
-  margin: 22px 0 30px;
-  padding: 17px 20px;
-  border: 1px solid #dce9df;
-  border-radius: 12px;
-  background: #f6faf6;
-}
-
-.selected-cause span,
-.selected-cause strong,
-.selected-cause small {
-  display: block;
-}
-
-.selected-cause span {
-  color: var(--green);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.3px;
-}
-
-.selected-cause strong {
-  margin-top: 9px;
-  font-size: 14px;
-}
-
-.selected-cause small {
-  margin-top: 5px;
-  color: #828a82;
-  font-size: 11px;
-}
-
-/* =========================================
-   17. DONATION AMOUNT
-========================================= */
-
-.amount-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin: 17px 0;
-}
-
-.amount-card {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 49px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: #fff;
-  color: #363b36;
-  font-size: 13px;
-  font-weight: 600;
-  transition: all 0.2s ease;
-}
-
-.amount-card:hover {
-  border-color: #9bb9a9;
-}
-
-.amount-card.selected {
-  border-color: var(--green);
-  background: #f0f7f2;
-  color: var(--green);
-}
-
-.currency-input {
-  display: flex;
-  align-items: center;
-  padding-left: 14px;
-  border: 1px solid #e3e5e0;
-  border-radius: 9px;
-}
-
-.currency-input:focus-within {
-  border-color: var(--green);
-}
-
-.currency-input > span {
-  color: var(--green);
-  font-weight: 700;
-}
-
-.currency-input input {
-  border: none;
-  box-shadow: none;
-}
-
-.currency-input input:focus {
-  box-shadow: none;
-}
-
-.custom-amount {
-  margin-top: 15px;
-}
-
-.contribution-summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-top: 22px;
-  padding: 19px 0;
-  border-top: 1px solid var(--border);
-}
-
-.contribution-summary span {
-  color: #777d77;
-  font-size: 13px;
-}
-
-.contribution-summary strong {
-  color: var(--green);
-  font-size: 25px;
-}
-
-/* =========================================
-   18. REVIEW CARD
-========================================= */
-
-.review-card {
-  padding: 8px 22px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
-
-.review-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.review-heading strong {
-  font-size: 13px;
-}
-
-.review-heading button {
-  border: 0;
-  background: transparent;
-  color: var(--green);
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.review-row {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.review-row span {
-  flex-shrink: 0;
-  color: #888d88;
-  font-size: 12px;
-}
-
-.review-row strong {
-  text-align: right;
-  font-size: 12px;
-  overflow-wrap: anywhere;
-}
-
-.review-total {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  margin-top: 10px;
-  padding: 18px 0;
-  border-top: 1px solid var(--border);
-}
-
-.review-total span {
-  color: #666;
-  font-size: 13px;
-}
-
-.review-total strong {
-  color: var(--green);
-  font-size: 23px;
-}
-
-/* =========================================
-   19. HELPER NOTE
-========================================= */
-
-.helper-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  margin-top: 23px;
-  color: #838982;
-  font-size: 11px;
-  line-height: 1.6;
-}
-
-/* =========================================
-   20. NAVIGATION
-========================================= */
-
-.navigation {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.back-button,
-.continue-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  height: 44px;
-  padding: 0 21px;
-  border-radius: 30px;
-  font-size: 12px;
-  font-weight: 600;
-  transition: all 0.2s ease;
-}
-
-.back-button {
-  border: 1px solid #e4e5e1;
-  background: #fff;
-  color: #606760;
-}
-
-.back-button:disabled {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.back-button:hover:not(:disabled) {
-  background: #f5f6f3;
-}
-
-.continue-button {
-  border: 0;
-  background: #222822;
-  color: #fff;
-}
-
-.continue-button:hover {
-  transform: translateY(-1px);
-  background: var(--green-dark);
-}
-
-/* =========================================
-   21. ERROR AND FOOTER
-========================================= */
-
-.error-message {
-  margin-top: -12px;
-  margin-bottom: 17px;
-  padding: 11px 14px;
-  border: 1px solid #f1d6d0;
-  border-radius: 8px;
-  background: #fff2ef;
-  color: #b4483c;
-  font-size: 11px;
-}
-
-.content-footer {
-  margin: 24px 0 0;
-  color: #a0a49f;
-  font-size: 10px;
-  text-align: center;
-}
-
-/* =========================================
-   22. LARGE SCREENS
-========================================= */
-
-@media (min-width: 1400px) {
-  .sidebar {
-    padding-left: 4vw;
-    padding-right: 4vw;
-  }
-
-  .content-panel {
-    padding-left: 9vw;
-    padding-right: 9vw;
-  }
-}
-
-/* =========================================
-   23. TABLET
-========================================= */
-
-@media (max-width: 900px) and (min-width: 651px) {
-  .donation-app {
-    grid-template-columns: 260px minmax(0, 1fr);
-  }
-
-  .sidebar {
-    padding: 30px 22px;
-  }
-
-  .content-panel {
-    padding: 35px 28px 25px;
-  }
-
-  .sidebar-intro h1 {
-    font-size: 27px;
-  }
-
-  .relationship-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* =========================================
-   24. MOBILE
-========================================= */
-
-@media (max-width: 650px) {
-
-  .page-shell {
-    padding: 0;
-    background: #fff;
-  }
-
-  .donation-app {
+/* Match the reference: keep Notes / remarks at the bottom of the left donor-information card. */
+@media (min-width: 651px) {
+  .personal-section {
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
-    min-height: 100dvh;
-    border: 0;
-    border-radius: 0;
-  }
-
-  /* Mobile sidebar */
-
-  .sidebar {
-    position: relative;
-    top: auto;
-    height: auto;
     min-height: 0;
-    padding: 22px 24px 20px;
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
-    overflow: visible;
   }
-
-  .brand {
-    gap: 12px;
-  }
-
-  .brand-icon {
-    width: 40px;
-    height: 40px;
-  }
-
-  .brand h2 {
-    font-size: 14px;
-  }
-
-  .brand span {
-    font-size: 7px;
-  }
-
-  /* Mobile intro */
-
-  .sidebar-intro {
-    margin-top: 36px;
-    text-align: left;
-  }
-
-  .sidebar-intro .eyebrow {
-    display: block;
-    margin-bottom: 14px;
-  }
-
-  .sidebar-intro h1 {
-    margin: 0 0 12px;
-    color: #183c30;
-    font-size: 27px;
-    line-height: 1.25;
-    text-align: left;
-  }
-
-  .sidebar-intro p {
-    max-width: 360px;
-    margin: 0;
-    font-size: 12px;
-    line-height: 1.8;
-    text-align: left;
-  }
-
-  /* Mobile progress tracker */
-
-  .sidebar-steps {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
-    width: 100%;
-    margin-top: 28px;
-  }
-
-  .sidebar-step {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    min-height: 68px;
-    padding: 10px 0;
-    gap: 14px;
-    flex: none;
-    text-align: left;
-  }
-
-  .sidebar-step > div:last-child {
-    order: 1;
-    flex: 1;
-    min-width: 0;
-    text-align: left;
-  }
-
-  .sidebar-step strong {
-    display: block;
-    font-size: 12px;
-    line-height: 1.4;
-    text-align: left;
-  }
-
-  .sidebar-step span {
-    display: block;
-    margin-top: 5px;
-    font-size: 10px;
-    line-height: 1.4;
-    text-align: left;
-  }
-
-  .step-number {
-    order: 2;
-    width: 36px;
-    height: 36px;
-    min-width: 36px;
-    margin-left: 12px;
-    border-radius: 10px;
-    font-size: 11px;
-  }
-
-  /* Mobile support */
-
-  .sidebar-footer {
-    margin-top: 18px;
-    padding: 15px;
-  }
-
-  /* Mobile content */
-
-  .content-panel {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 70vh;
-    min-height: 70dvh;
-    padding: 25px 22px;
-  }
-
-  .content-top {
-    width: 100%;
-  }
-
-  .progress-heading {
-    font-size: 9px;
-  }
-
-  .question-container {
-    margin: 28px auto;
-    padding: 15px 0;
-  }
-
-  .question-icon {
-    width: 43px;
-    height: 43px;
-    margin-bottom: 22px;
-  }
-
-  .question-container h1 {
-    font-size: 28px;
-  }
-
-  .question-description {
-    margin-bottom: 27px;
-    font-size: 12px;
-  }
-
-  /* Mobile cards */
-
-  .option-grid,
-  .donation-grid,
-  .relationship-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .option-card {
-    min-height: 135px;
-    padding: 13px;
-  }
-
-  .option-card strong,
-  .donation-card strong {
-    font-size: 11px;
-    line-height: 1.5;
-  }
-
-  .option-card > span,
-  .donation-card > span {
-    font-size: 10px;
-    line-height: 1.5;
-  }
-
-  .option-icon {
-    margin-bottom: 13px;
-  }
-
-  .donation-card {
-    min-height: 140px;
-    padding: 14px;
-  }
-
-  /* Mobile form */
-
-  .form-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  .conditional-panel {
-    padding: 15px;
-  }
-
-  .amount-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .selected-cause {
-    padding: 15px;
-  }
-
-  .contribution-summary strong {
-    font-size: 22px;
-  }
-
-  /* Mobile review */
-
-  .review-card {
-    padding: 8px 14px;
-  }
-
-  .review-row {
-    gap: 10px;
-  }
-
-  .review-row span,
-  .review-row strong {
-    font-size: 11px;
-  }
-
-  /* Mobile navigation */
-
-  .navigation {
+  .personal-section .remarks-field {
     margin-top: auto;
-    padding-top: 15px;
-  }
-
-  .back-button,
-  .continue-button {
-    height: 43px;
-    padding: 0 16px;
-    font-size: 11px;
-  }
-
-  .content-footer {
-    margin-top: 20px;
-  }
-}
-
-/* =========================================
-   25. ACCESSIBILITY
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* =========================================
-   ONE CONTINUOUS PAGE — NO INNER SCROLLBARS
-========================================= */
-
-html,
-body,
-#root {
-  width: 100%;
-  min-height: 100%;
-  height: auto;
-  overflow-x: hidden;
-  overflow-y: auto;
-}
-
-body {
-  overflow-y: auto;
-}
-
-.page-shell {
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
-  height: auto;
-  overflow: visible;
-}
-
-.donation-app {
-  display: grid;
-  grid-template-columns: minmax(280px, 25%) minmax(0, 75%);
-  align-items: stretch;
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
-  height: auto;
-  overflow: visible;
-}
-
-/* Sidebar belongs to the same page flow */
-.sidebar {
-  position: relative;
-  top: auto;
-  align-self: stretch;
-  width: 100%;
-  height: auto;
-  min-height: 100vh;
-  min-height: 100dvh;
-  overflow: visible;
-  justify-content: flex-start;
-}
-
-/* Keep the steps and assistance card together */
-.sidebar-steps {
-  margin-top: 48px;
-  margin-bottom: 35px;
-}
-
-.sidebar-footer {
-  margin-top: auto;
-}
-
-/* Main content expands naturally */
-.content-panel {
-  width: 100%;
-  min-width: 0;
-  height: auto;
-  min-height: 100vh;
-  min-height: 100dvh;
-  overflow: visible;
-  justify-content: flex-start;
-}
-
-.question-container {
-  margin-top: 55px;
-  margin-bottom: 55px;
-}
-
-/* Mobile: stack both sections into one page */
-@media (max-width: 650px) {
-  .donation-app {
-    display: flex;
-    flex-direction: column;
-    height: auto;
-    overflow: visible;
-  }
-
-  .sidebar {
+    padding-top: 18px;
     width: 100%;
-    height: auto;
-    min-height: 0;
-    overflow: visible;
+    align-items: stretch;
+    text-align: left;
   }
-
-  .content-panel {
+  .personal-section .remarks-field > span,
+  .personal-section .remarks-field textarea,
+  .personal-section .remarks-field .field-error {
     width: 100%;
-    min-height: 70vh;
-    height: auto;
-    overflow: visible;
+    text-align: left;
+    align-self: stretch;
+    box-sizing: border-box;
   }
-
-  .sidebar-footer {
-    margin-top: 20px;
-  }
-
-  .question-container {
-    margin-top: 30px;
-    margin-bottom: 30px;
-  }
+  .personal-section .remarks-field textarea { min-height: 52px; }
 }
-
-/* =========================================
-   IISc — EDITORIAL ABSTRACT BACKGROUND
-========================================= */
-
-.content-panel {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-
-  background:
-    radial-gradient(
-      ellipse at 52% 40%,
-      #fff0df 0%,
-      #fbe5dc 48%,
-      #fff0d8 100%
-    );
-
-  background-color: #fff0e5;
-}
-
-/* Keep form elements above the artwork */
-.content-panel > * {
-  position: relative;
-  z-index: 2;
-}
-
-/* =========================================
-   ABSTRACT COLOUR COMPOSITION
-========================================= */
-
-.content-panel::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-
-  background:
-    /* Coral panel on the left */
-    linear-gradient(
-      90deg,
-      #e66f61 0%,
-      #e66f61 14%,
-      transparent 14%,
-      transparent 86%,
-      #e9a03b 86%,
-      #e9a03b 100%
-    ),
-
-    /* Soft central glow */
-    radial-gradient(
-      ellipse at 50% 45%,
-      rgba(255, 238, 215, 0.95),
-      rgba(250, 219, 205, 0.7) 65%,
-      transparent 100%
-    );
-}
-
-/* =========================================
-   TEXTURE + ABSTRACT SHAPES
-========================================= */
-
-.content-panel::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-
-  opacity: 0.32;
-
-  background-image:
-    radial-gradient(
-      circle,
-      rgba(255, 255, 255, 0.75) 0.7px,
-      transparent 1px
-    );
-
-  background-size: 4px 4px;
-
-  mask-image: linear-gradient(
-    90deg,
-    black 0%,
-    transparent 25%,
-    transparent 75%,
-    black 100%
-  );
-}
-
-/* =========================================
-   RESPONSIVE ARTWORK
-========================================= */
-
-@media (max-width: 900px) {
-  .content-panel::before {
-    background:
-      linear-gradient(
-        90deg,
-        #e66f61 0%,
-        #e66f61 8%,
-        transparent 8%,
-        transparent 92%,
-        #e9a03b 92%,
-        #e9a03b 100%
-      ),
-      radial-gradient(
-        ellipse at center,
-        #fff0df,
-        #fbe5dc 100%
-      );
-  }
-}
-
 @media (max-width: 650px) {
-  .content-panel {
-    background: #fff0e5;
-  }
-
-  .content-panel::before {
-    background:
-      radial-gradient(
-        circle at 0% 0%,
-        rgba(230, 111, 97, 0.20),
-        transparent 38%
-      ),
-      radial-gradient(
-        circle at 100% 100%,
-        rgba(233, 160, 59, 0.20),
-        transparent 38%
-      ),
-      linear-gradient(
-        135deg,
-        #fff0e5,
-        #fbe9df
-      );
-  }
-
-  .content-panel::after {
-    opacity: 0.15;
-  }
+  .personal-section .remarks-field { margin-top: 14px; }
 }
 
-/* Soft paper-like cards */
-
-.option-card,
-.donation-card {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(8px);
-  border-color: rgba(225, 218, 207, 0.8);
-}
-
-.option-card.selected,
-.donation-card.selected {
-  background: rgba(241, 249, 242, 0.96);
-  border-color: var(--green);
-}
-
-/* Main content readability */
-.question-container h1 {
-  color: #233b30;
-}
-
-.question-description {
-  color: #77766f;
-}
-
-/* =========================================
-   IISc — EDITORIAL TYPOGRAPHY
-========================================= */
-
-/* Main display headings */
-.sidebar-intro h1,
-.question-container h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 600;
-  letter-spacing: -0.7px;
-  color: #183c30;
-}
-
-/* Sidebar headline */
-.sidebar-intro h1 {
-  font-size: clamp(35px, 3vw, 45px);
-  line-height: 1.08;
-}
-
-/* Main step heading */
-.question-container h1 {
-  font-size: clamp(38px, 3.5vw, 48px);
-  line-height: 1.12;
-  margin: 14px 0 16px;
-}
-
-/* Supporting descriptions */
-.sidebar-intro p,
-.question-description {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1.85;
-  letter-spacing: 0.05px;
-}
-
-/* Section headings */
-.section-heading {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: -0.15px;
-}
-
-/* Step labels */
-.sidebar-step strong {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.05px;
-}
-
-/* Eyebrow labels */
-.eyebrow,
-.page-label {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.7px;
-  text-transform: uppercase;
-}
-
-/* Form labels */
-.field label {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-/* Mobile typography */
-@media (max-width: 650px) {
-  .sidebar-intro h1 {
-    font-size: 36px;
-  }
-
-  .question-container h1 {
-    font-size: 36px;
-  }
-}
-
-/* =========================================
-   CONTRIBUTION PAGE — ALIGNMENT FIX
-========================================= */
-
-.question-container {
-  width: 100%;
-  max-width: 850px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Center contribution content */
-.amount-section {
-  width: 100%;
-  max-width: 850px;
-  margin: 30px auto;
-  text-align: center;
-}
-
-.amount-section > .section-heading {
-  text-align: center;
-  margin-bottom: 20px;
-}
-
-/* Selected cause */
-.selected-cause {
-  width: 100%;
-  max-width: 850px;
-  margin: 25px auto 32px;
-  text-align: center;
-}
-
-/* Amount choices */
-.amount-grid {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 11px;
-  margin: 20px auto;
-}
-
-.amount-card {
-  width: 100%;
-  min-height: 49px;
-  justify-content: center;
-}
-
-/* Custom amount */
-.custom-amount {
-  width: 100%;
-  max-width: 850px;
-  margin: 22px auto 0;
-  text-align: center;
-}
-
-.custom-amount .field {
-  width: 100%;
-  text-align: center;
-}
-
-.custom-amount .field label {
-  display: block;
-  margin-bottom: 13px;
-  text-align: center;
-}
-
-/* Rupee symbol INSIDE input */
-.currency-input {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  height: 49px;
-  padding: 0 15px;
-  gap: 12px;
-  background: #fff;
-  border: 1px solid #e3e5e0;
-  border-radius: 10px;
-}
-
-.currency-symbol {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  color: var(--green);
-  font-size: 17px;
-  font-weight: 600;
-}
-
-.currency-input input {
-  flex: 1;
-  width: 100%;
-  min-width: 0;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  outline: none;
-  background: transparent;
-  box-shadow: none;
-  font-size: 13px;
-}
-
-.currency-input input:focus {
-  border: 0;
-  box-shadow: none;
-}
-
-/* Contribution total */
-.contribution-summary {
-  width: 100%;
-  max-width: 850px;
-  margin: 35px auto 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-/* Mobile */
-@media (max-width: 650px) {
-  .amount-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .selected-cause,
-  .amount-section,
-  .custom-amount,
-  .contribution-summary {
-    max-width: 100%;
-  }
-
-  .contribution-summary strong {
-    font-size: 21px;
-  }
-}
-
-/* =========================================
-   IISc — UNIFIED CENTERED LAYOUT
-   Applies to ALL five steps
-========================================= */
-
-/* Main content alignment */
-.content-panel {
-  align-items: center;
-}
-
-.content-top,
-.question-container,
-.navigation,
-.error-message {
-  width: 100%;
-  max-width: 850px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Main headings and descriptions */
-.question-container {
-  text-align: center;
-}
-
-.question-container h1 {
-  width: 100%;
-  text-align: center;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.question-description {
-  max-width: 570px;
-  margin-left: auto;
-  margin-right: auto;
-  text-align: center;
-}
-
-/* Icons */
-.question-icon {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Section headings */
-.section-heading {
-  width: 100%;
-  text-align: center;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* All card grids */
-.option-grid,
-.donation-grid,
-.relationship-grid,
-.amount-grid {
-  width: 100%;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Center card content */
-.option-card,
-.donation-card {
-  align-items: center;
-  text-align: center;
-}
-
-.option-icon {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.option-card strong,
-.option-card > span,
-.donation-card strong,
-.donation-card > span {
-  width: 100%;
-  text-align: center;
-}
-
-/* Keep radio indicators in the top-right */
-.option-radio {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-}
-
-/* Personal information */
-.personal-fields {
-  width: 100%;
-  max-width: 850px;
-  margin: 32px auto 0;
-}
-
-.form-fields,
-.form-grid {
-  width: 100%;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.field {
-  width: 100%;
-  text-align: center;
-}
-
-.field label {
-  width: 100%;
-  text-align: center;
-}
-
-/* Input text remains left-aligned for usability */
-.field input,
+/* Typography refinement: slightly larger, clearer and easier to read. */
+.section-heading h2 { font-size: 15px; }
+.section-heading p { font-size: 11px; }
+.field { font-size: 11px; }
+.field > span, .field-label { font-size: 11px; }
+.field input:not([type="radio"]),
 .field select,
-.field textarea {
-  text-align: left;
-}
+.field textarea { font-size: 12px; }
+.inline-question { font-size: 11px; }
+.radio-options label { font-size: 11px; }
+.category-options label strong { font-size: 12px; }
+.category-options label small { font-size: 10px; }
+.donation-helper, .required-remark { font-size: 10px; }
+.reunion-rate { font-size: 11px; }
+.remarks-field textarea { font-size: 12px; }
+.form-bottom p, .payment-note { font-size: 10px; }
+.submit-button { font-size: 12px; }
+.donor-footer { font-size: 10px; }
+.promo-kicker { font-size: 10px; }
+.promo-copy p { font-size: 13px; }
+.promo-project-link { font-size: 12px; }
 
-/* Conditional sections */
-.conditional-panel,
-.conditional-fields {
-  width: 100%;
-  text-align: center;
-}
-
-.conditional-heading {
-  justify-content: center;
-}
-
-/* Project selection */
-.project-field {
-  width: 100%;
-  max-width: 850px;
-  margin: 25px auto;
-  text-align: center;
-}
-
-/* Selected cause */
-.selected-cause {
-  width: 100%;
-  max-width: 850px;
-  margin: 25px auto 32px;
-  text-align: center;
-}
-
-/* Contribution section */
-.amount-section {
-  width: 100%;
-  max-width: 850px;
-  margin: 30px auto;
-  text-align: center;
-}
-
-.custom-amount {
-  width: 100%;
-  max-width: 850px;
-  margin: 22px auto 0;
-}
-
-.custom-amount label {
-  text-align: center;
-}
-
-.currency-input {
-  width: 100%;
-  text-align: left;
-}
-
-/* Contribution total */
-.contribution-summary {
-  width: 100%;
-  max-width: 850px;
-  margin: 35px auto 0;
-}
-
-/* Tax and receipt options */
-.conditional-panel .field {
-  text-align: center;
-}
-
-/* Review */
-.review-card {
-  width: 100%;
-  max-width: 850px;
-  margin-left: auto;
-  margin-right: auto;
-  text-align: center;
-}
-
-.review-heading {
-  justify-content: center;
-  position: relative;
-}
-
-.review-heading button {
-  position: absolute;
-  right: 0;
-}
-
-.review-row {
-  text-align: center;
-}
-
-.review-row span,
-.review-row strong {
-  text-align: center;
-}
-
-.review-total {
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-/* Helper messages */
-.helper-note {
-  justify-content: center;
-  text-align: center;
-}
-
-/* Mobile consistency */
-@media (max-width: 650px) {
-  .question-container {
-    padding: 30px 0;
-    text-align: center;
-  }
-
-  .question-container h1 {
-    font-size: 36px;
-    text-align: center;
-  }
-
-  .question-description {
-    text-align: center;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .option-grid,
-  .donation-grid,
-  .relationship-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .review-heading {
-    justify-content: center;
-  }
-
-  .review-heading button {
-    right: 0;
-  }
+@media (min-width: 901px) and (max-height: 820px) {
+  .field > span, .field-label { font-size: 10px; }
+  .field input:not([type="radio"]), .field select,
+  .field textarea { font-size: 11px; }
+  .inline-question, .radio-options label { font-size: 10px; }
+  .category-options label strong { font-size: 11px; }
+  .category-options label small { font-size: 9px; }
+  .donation-helper, .required-remark { font-size: 9px; }
+  .form-bottom p, .payment-note { font-size: 9px; }
 }
