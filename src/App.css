@@ -298,3 +298,141 @@ body { min-width: 320px; }
   .donation-helper, .required-remark { font-size: 9px; }
   .form-bottom p, .payment-note { font-size: 9px; }
 }
+
+
+/* Anonymous donation checkbox — compact, left-aligned, single line. */
+.anonymous-option {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #262626;
+  cursor: pointer;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.anonymous-option input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  margin: 0;
+  accent-color: #1b384c;
+  cursor: pointer;
+}
+
+.anonymous-option span {
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+}
+
+.anonymous-option:focus-within {
+  outline: 2px solid rgba(27, 56, 76, 0.18);
+  outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+  .anonymous-option { margin-top: 12px; }
+}
+/* Centered section headings — ODAA donor form */
+.section-heading-centered {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin: 0 auto 16px;
+  padding: 0 0 8px;
+}
+
+.section-heading-centered > div {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.section-heading-centered h2 {
+  width: 100%;
+  margin: 0 0 5px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: #262626;
+}
+
+.section-heading-centered p {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #707070;
+}
+
+/* Keep the centered headings responsive */
+@media (max-width: 650px) {
+  .section-heading-centered {
+    margin-bottom: 14px;
+  }
+}
+/* Donation category — radio and icon left, text right */
+.category-options label {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  min-height: 58px;
+  padding: 10px 16px;
+  position: relative;
+}
+
+/* Radio button stays at the left */
+.category-options label > input[type="radio"] {
+  order: 1;
+  flex: 0 0 17px;
+  margin: 0;
+}
+
+/* Icon stays immediately after radio */
+.category-options label > svg {
+  order: 2;
+  flex: 0 0 18px;
+  margin: 0 !important;
+  color: #1b384c;
+}
+
+/* Move title and description to the right */
+.category-options label > span {
+  order: 3;
+  flex: 1;
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  text-align: right;
+  gap: 5px;
+}
+
+.category-options label strong {
+  text-align: right;
+  font-size: 12px;
+  color: #262626;
+}
+
+.category-options label small {
+  text-align: right;
+  font-size: 10px;
+  color: #747d78;
+}

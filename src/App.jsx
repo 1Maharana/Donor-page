@@ -93,6 +93,7 @@ const initialForm = {
   requires80G: "",
   pan: "",
   remarks: "",
+  donateAnonymously: false,
 };
 
 export default function App() {
@@ -190,15 +191,21 @@ export default function App() {
 
       <section className="donor-main">
         <form className="donor-form" onSubmit={handleSubmit} noValidate>
-          <div className="form-heading">
-            <span className="eyebrow">MAKE A CONTRIBUTION</span>
-            <h1>Support the future of IISc.</h1>
-            <p>Your contribution helps support research, education and meaningful initiatives at IISc.</p>
+          <div className="section-heading section-heading-centered">
+          <div>
+              <h2>Your contribution</h2>
+              <p>Choose where and how you would like to give.</p>
+            </div>
           </div>
 
           <div className="form-columns">
             <section className="form-section personal-section">
-              <div className="section-heading"><span className="section-icon"><Users size={17} /></span><div><h2>Donor information</h2><p>Tell us a little about yourself.</p></div></div>
+              <div className="section-heading section-heading-centered">
+              <div>
+                  <h2>Donor information</h2>
+                  <p>Tell us a little about yourself.</p>
+                </div>
+              </div>
 
               <label className="field"><span>Full name <b>*</b></span><input value={form.name} onChange={(e) => update("name", e.target.value)} placeholder="Enter your full name" autoComplete="name" />{errors.name && <small className="field-error">{errors.name}</small>}</label>
               <div className="field-row">
@@ -209,12 +216,24 @@ export default function App() {
 
               <div className="inline-question"><span>Are you an alumnus of IISc?</span><div className="radio-options"><label><input type="radio" name="isAlumni" checked={form.isAlumni === "yes"} onChange={() => update("isAlumni", "yes")} /> Yes</label><label><input type="radio" name="isAlumni" checked={form.isAlumni === "no"} onChange={() => update("isAlumni", "no")} /> No</label></div></div>
               {form.isAlumni === "yes" && <div className="field-row alumni-fields"><label className="field"><span>Department</span><select value={form.department} onChange={(e) => update("department", e.target.value)}><option value="">-- Select Department --</option>{departmentOptions.map((department) => <option key={department} value={department}>{department}</option>)}</select></label><label className="field"><span>Year of graduation</span><select value={form.graduationYear} onChange={(e) => update("graduationYear", e.target.value)}><option value="">-- Select Year --</option>{graduationYears.map((year) => <option key={year} value={String(year)}>{year}</option>)}</select></label></div>}
+              <label className="anonymous-option">
+                <input
+                  type="checkbox"
+                  checked={form.donateAnonymously}
+                  onChange={(e) => update("donateAnonymously", e.target.checked)}
+                />
+                <span>Donate Anonymously</span>
+              </label>
               <label className="field remarks-field"><span>Notes / remarks {form.donationType === "odaa" || form.donationType === "corpus" ? <b>*</b> : null}</span><textarea value={form.remarks} onChange={(e) => update("remarks", e.target.value)} placeholder={form.donationType === "odaa" ? "Add details about the project or purpose of your gift" : form.donationType === "reunion" ? "Add any registration or reunion-related notes" : "Add any designation or instructions for your contribution"} rows={2} />{errors.remarks && <small className="field-error">{errors.remarks}</small>}</label>
             </section>
 
             <section className="form-section contribution-section">
-              <div className="section-heading"><span className="section-icon"><HeartHandshake size={18} /></span><div><h2>Your contribution</h2><p>Choose where and how you would like to give.</p></div></div>
-
+              <div className="section-heading section-heading-centered">
+              <div>
+                  <h2>Your contribution</h2>
+                  <p>Choose where and how you would like to give.</p>
+                </div>
+              </div>
               <div className="field donation-type-field">
                 <span className="field-label">Donation category <b>*</b></span>
                 <div className="category-options" role="radiogroup" aria-label="Donation category">
