@@ -125,7 +125,7 @@ export default function App() {
   };
 
   const donationAmount = Number(form.amount) || 0;
-  const show80GOptions = donationAmount > 10000;
+  const show80GOptions = donationAmount >= 10000;
 
   const validate = () => {
     const nextErrors = {};
@@ -191,21 +191,15 @@ export default function App() {
 
       <section className="donor-main">
         <form className="donor-form" onSubmit={handleSubmit} noValidate>
-          <div className="section-heading section-heading-centered">
-          <div>
-              <h2>Your contribution</h2>
-              <p>Choose where and how you would like to give.</p>
-            </div>
+          <div className="form-heading">
+            <span className="eyebrow">MAKE A CONTRIBUTION</span>
+            <h1>Support the future of IISc.</h1>
+            <p>Your contribution helps support research, education and meaningful initiatives at IISc.</p>
           </div>
 
           <div className="form-columns">
             <section className="form-section personal-section">
-              <div className="section-heading section-heading-centered">
-              <div>
-                  <h2>Donor information</h2>
-                  <p>Tell us a little about yourself.</p>
-                </div>
-              </div>
+              <div className="section-heading"><span className="section-icon"><Users size={17} /></span><div><h2>Donor information</h2><p>Tell us a little about yourself.</p></div></div>
 
               <label className="field"><span>Full name <b>*</b></span><input value={form.name} onChange={(e) => update("name", e.target.value)} placeholder="Enter your full name" autoComplete="name" />{errors.name && <small className="field-error">{errors.name}</small>}</label>
               <div className="field-row">
@@ -228,12 +222,8 @@ export default function App() {
             </section>
 
             <section className="form-section contribution-section">
-              <div className="section-heading section-heading-centered">
-              <div>
-                  <h2>Your contribution</h2>
-                  <p>Choose where and how you would like to give.</p>
-                </div>
-              </div>
+              <div className="section-heading"><span className="section-icon"><HeartHandshake size={18} /></span><div><h2>Your contribution</h2><p>Choose where and how you would like to give.</p></div></div>
+
               <div className="field donation-type-field">
                 <span className="field-label">Donation category <b>*</b></span>
                 <div className="category-options" role="radiogroup" aria-label="Donation category">
@@ -258,7 +248,18 @@ export default function App() {
                   <select value={form.project} onChange={(e) => update("project", e.target.value)}><option value="">-- Select Project --</option>{projectOptions.map((project) => <option key={project} value={project}>{project}</option>)}</select>
                   {errors.project && <small className="field-error">{errors.project}</small>}
                 </label>
-                <label className="field amount-field"><span>Donation amount <b>*</b></span><div className="amount-input-wrap"><IndianRupee size={17} /><input type="number" min="1" step="1" value={form.amount} onChange={(e) => update("amount", e.target.value)} placeholder="Amount in INR" /><small>INR</small></div>{errors.amount && <small className="field-error">{errors.amount}</small>}</label>
+                <div className="field amount-field">
+                  <span>Donation amount <b>*</b></span>
+                  <div className="amount-presets" role="group" aria-label="Suggested donation amounts">
+                    {[500, 1000, 2500, 5000, 10000, 25000].map((amount) => (
+                      <button key={amount} type="button" className={`amount-preset ${Number(form.amount) === amount ? "selected" : ""}`} aria-pressed={Number(form.amount) === amount} onClick={() => update("amount", String(amount))}>
+                        ₹{amount.toLocaleString("en-IN")}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="amount-input-wrap"><IndianRupee size={17} /><input type="number" min="1" step="1" value={form.amount} onChange={(e) => update("amount", e.target.value)} placeholder="Or enter a custom amount" /><small>INR</small></div>
+                  {errors.amount && <small className="field-error">{errors.amount}</small>}
+                </div>
                 <p className="donation-helper">Donations under INR 1,000 will be acknowledged on email; no formal receipt will be issued for it.</p>
                 <p className="required-remark">* Please include project-specific details in the Notes / remarks field below.</p>
                 <p className="donation-helper">For projects not listed, please write to <a href="mailto:office.odaa@iisc.ac.in">office.odaa@iisc.ac.in</a>.</p>
@@ -274,7 +275,18 @@ export default function App() {
               </>}
 
               {form.donationType === "corpus" && <>
-                <label className="field amount-field"><span>Donation amount <b>*</b></span><div className="amount-input-wrap"><IndianRupee size={17} /><input type="number" min="1" step="1" value={form.amount} onChange={(e) => update("amount", e.target.value)} placeholder="Amount in INR" /><small>INR</small></div>{errors.amount && <small className="field-error">{errors.amount}</small>}</label>
+                <div className="field amount-field">
+                  <span>Donation amount <b>*</b></span>
+                  <div className="amount-presets" role="group" aria-label="Suggested donation amounts">
+                    {[500, 1000, 2500, 5000, 10000, 25000].map((amount) => (
+                      <button key={amount} type="button" className={`amount-preset ${Number(form.amount) === amount ? "selected" : ""}`} aria-pressed={Number(form.amount) === amount} onClick={() => update("amount", String(amount))}>
+                        ₹{amount.toLocaleString("en-IN")}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="amount-input-wrap"><IndianRupee size={17} /><input type="number" min="1" step="1" value={form.amount} onChange={(e) => update("amount", e.target.value)} placeholder="Or enter a custom amount" /><small>INR</small></div>
+                  {errors.amount && <small className="field-error">{errors.amount}</small>}
+                </div>
                 <p className="donation-helper">Donations under INR 1000 will be acknowledged on email; no formal receipt will be issued for it.</p>
                 <p className="required-remark">* Include any designation or contribution details in the Notes / remarks field.</p>
               </>}
