@@ -341,7 +341,8 @@ export default function App() {
           </div>
           <p className="bank-kicker">ALTERNATIVE PAYMENT METHOD</p>
           <h1>Bank transfer details</h1>
-          <p className="bank-intro">You can make your contribution directly to the Institute using the bank details below.</p>
+          <p className="bank-intro">Sample bank information for layout preview only.</p>
+          <div className="bank-demo-warning" role="alert"><strong>DEMO DETAILS — NOT FOR PAYMENT</strong><span>These are fictional placeholder values. Do not transfer money using this information. Replace every field with bank details officially supplied by IISc before publishing.</span></div>
 
           <div className="bank-details-card">
             <div className="bank-card-heading">
@@ -350,19 +351,19 @@ export default function App() {
             </div>
             <div className="bank-detail-grid">
               {[
-                ["Account name", "To be provided by IISc"],
-                ["Bank name", "To be provided by IISc"],
-                ["Branch", "To be provided by IISc"],
-                ["Account number", "To be provided by IISc"],
-                ["Account type", "To be provided by IISc"],
-                ["IFSC code", "To be provided by IISc"],
-                ["SWIFT / BIC code", "If applicable — to be provided by IISc"],
-                ["MICR code", "If applicable — to be provided by IISc"],
+                ["Account name", "ODAA Demo Account — SAMPLE ONLY"],
+                ["Bank name", "Example National Bank — DEMO"],
+                ["Branch", "Bengaluru Main Branch — DEMO"],
+                ["Account number", "000000000000 — DEMO"],
+                ["Account type", "Current Account — DEMO"],
+                ["IFSC code", "DEMO0000000"],
+                ["SWIFT / BIC code", "DEMOXX00XXX"],
+                ["MICR code", "000000000 — DEMO"],
               ].map(([label, value]) => <div className="bank-detail-item" key={label}><span>{label}</span><strong>{value}</strong></div>)}
             </div>
             <div className="bank-transfer-note">
-              <strong>Important</strong>
-              <p>Please verify the account details with the IISc ODAA office before initiating a bank transfer. Mention your name and donation purpose in the transfer remarks, and contact the office to confirm the process for sharing your transaction reference.</p>
+              <strong>Demo notice</strong>
+              <p>All account information on this screen is fictional and intended only to preview the design. Do not use it for an actual transfer. Obtain and verify the official bank details directly from IISc ODAA before enabling bank transfers.</p>
             </div>
           </div>
           <p className="bank-contact">For assistance, contact <a href="mailto:office.odaa@iisc.ac.in">office.odaa@iisc.ac.in</a>.</p>

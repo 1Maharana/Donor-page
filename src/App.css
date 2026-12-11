@@ -1237,3 +1237,98 @@ html, body, #root {
     bottom: 12px;
   }
 }
+
+
+/* Mobile: hide the promotional carousel so the donation form starts immediately
+   with the ODAA/IISc logo and donor information. Desktop keeps the carousel. */
+@media (max-width: 650px) {
+  .promo-panel {
+    display: none !important;
+  }
+  .donor-page {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+  }
+  .donor-main {
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 0 !important;
+    padding-top: 0;
+  }
+}
+
+
+/* Highly visible warning for fictional bank details used in the UI preview. */
+.bank-demo-warning {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 16px 0;
+  padding: 12px 14px;
+  border: 1px solid #d99b38;
+  border-left: 4px solid #c47a12;
+  border-radius: 6px;
+  background: #fff8e9;
+  color: #68440e;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.bank-demo-warning strong {
+  font-size: 12px;
+  letter-spacing: .04em;
+}
+
+/* Mobile breathing room: add a little space above the logo/form and below
+   the final form content without changing the section-toggle behaviour. */
+@media (max-width: 650px) {
+  .donor-main {
+    padding: 12px 15px 30px !important;
+  }
+  .donor-header {
+    margin-top: 2px;
+  }
+  .donor-form {
+    padding-top: 10px;
+    padding-bottom: 20px;
+  }
+  .form-columns {
+    padding-bottom: 8px;
+  }
+  .bank-details-page {
+    padding-top: 44px;
+    padding-bottom: 88px;
+  }
+}
+
+/* Mobile bank-details view: align content from the top so the warning/logo
+   never gets clipped by vertical flex-centering, and add breathing room. */
+@media (max-width: 650px) {
+  .bank-details-page {
+    align-items: flex-start !important;
+    justify-content: center;
+    padding: 56px 18px 112px !important;
+    box-sizing: border-box;
+  }
+  .bank-details-content {
+    width: 100%;
+    margin: 0 auto;
+    padding-top: 4px;
+    padding-bottom: 12px;
+  }
+  .bank-details-brand {
+    margin-bottom: 20px;
+  }
+  .bank-demo-warning {
+    margin-top: 16px;
+    margin-bottom: 20px;
+  }
+  .bank-details-card {
+    margin-bottom: 22px;
+  }
+  .bank-contact {
+    margin: 18px 0 10px;
+    padding-bottom: 8px;
+  }
+}
