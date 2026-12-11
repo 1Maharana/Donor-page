@@ -111,29 +111,6 @@ export default function App() {
 
   // Lock manual page scrolling on the donation form. The BANK control still
   // performs the intentional programmatic scroll to the bank-details section.
-  useEffect(() => {
-    // Keep both full-screen views fixed. Only the BANK / BACK TO FORM control
-    // is allowed to change sections through its programmatic scrollIntoView.
-    const preventManualScroll = (event) => {
-      event.preventDefault();
-    };
-    const preventScrollKeys = (event) => {
-      const scrollKeys = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
-      if (scrollKeys.includes(event.key) && !["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(event.target?.tagName)) {
-        event.preventDefault();
-      }
-    };
-
-    window.addEventListener("wheel", preventManualScroll, { passive: false });
-    window.addEventListener("touchmove", preventManualScroll, { passive: false });
-    window.addEventListener("keydown", preventScrollKeys);
-    return () => {
-      window.removeEventListener("wheel", preventManualScroll);
-      window.removeEventListener("touchmove", preventManualScroll);
-      window.removeEventListener("keydown", preventScrollKeys);
-    };
-  }, []);
-
   const update = (field, value) => {
     setForm((current) => {
       const next = {
@@ -185,17 +162,20 @@ export default function App() {
 
   const navigateToBankDetails = () => {
     setShowBankDetails(true);
-    window.setTimeout(() => document.getElementById("bank-details-section")?.scrollIntoView({ behavior: "smooth", block: "start" }), 40);
+    const stack = document.querySelector(".donation-page-stack");
+    const target = document.getElementById("bank-details-section");
+    if (stack && target) stack.scrollTo({ top: target.offsetTop, behavior: "smooth" });
   };
 
   const navigateToDonationForm = () => {
     setShowBankDetails(false);
-    document.getElementById("donation-form-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const stack = document.querySelector(".donation-page-stack");
+    if (stack) stack.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
     <div className="donation-page-stack">
-      <main className="donor-page">
+      <main className="donor-page" id="donation-form-section">
       <aside className="promo-panel" aria-label="IISc giving highlights">
         {slides.map((slide, index) => (
           <div
@@ -238,7 +218,7 @@ export default function App() {
 
           <div className="form-columns">
             <section className="form-section personal-section">
-              <div className="section-heading-centered"><div><h2>Donor information</h2><p>Tell us a little about yourself.</p></div></div>
+              <div className="section-heading-centered"><span className="section-icon"><Users size={17} /></span><div><h2>Donor information</h2><p>Tell us a little about yourself.</p></div></div>
 
               <label className="field"><span>Full name <b>*</b></span><input value={form.name} onChange={(e) => update("name", e.target.value)} placeholder="Enter your full name" autoComplete="name" />{errors.name && <small className="field-error">{errors.name}</small>}</label>
               <div className="field-row">
@@ -263,7 +243,7 @@ export default function App() {
             </section>
 
             <section className="form-section contribution-section">
-              <div className="section-heading-centered"><div><h2>Your contribution</h2><p>Choose where and how you would like to give.</p></div></div>
+              <div className="section-heading-centered"><span className="section-icon"><HeartHandshake size={18} /></span><div><h2>Your contribution</h2><p>Choose where and how you would like to give.</p></div></div>
 
               <div className="field donation-type-field">
                 <span className="field-label">Donation category <b>*</b></span>

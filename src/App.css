@@ -1151,43 +1151,89 @@ body { min-width: 320px; }
 }
 
 
-/* Lock the donor page against manual scrolling; navigation button still scrolls programmatically. */
+/* Mobile-safe full-screen section navigation: only the BANK / BACK control
+   moves the outer page stack. Long content can scroll inside its own section. */
 html, body, #root {
+  width: 100%;
   height: 100%;
+  min-height: 0;
   overflow: hidden !important;
 }
 .donation-page-stack {
+  width: 100%;
   height: 100vh;
-  overflow-x: hidden;
-  overflow-y: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+  height: 100dvh;
+  overflow: hidden;
+  scroll-behavior: smooth;
   overscroll-behavior: none;
 }
-.donation-page-stack::-webkit-scrollbar {
-  display: none;
+.donor-page,
+.bank-details-page {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  scroll-snap-align: none;
+  scroll-snap-stop: normal;
 }
 .donor-main {
   overflow: hidden !important;
 }
+.bank-details-page {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
 @media (max-width: 900px) {
-  html, body, #root {
-    height: 100%;
-    overflow: hidden !important;
-  }
-  .donation-page-stack {
-    height: 100vh;
-    overflow-x: hidden;
-    overflow-y: auto;
-  }
   .donor-page {
     height: 100vh !important;
+    height: 100dvh !important;
     min-height: 0 !important;
     overflow: hidden !important;
   }
   .donor-main {
-    height: 100vh !important;
+    height: 100%;
     min-height: 0 !important;
-    overflow: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .promo-panel {
+    position: relative !important;
+    top: auto !important;
+    height: 230px !important;
+    min-height: 230px !important;
+  }
+  .bank-details-page {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+@media (max-width: 650px) {
+  .donation-page-stack {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .donor-page {
+    display: flex !important;
+    flex-direction: column;
+  }
+  .donor-main {
+    flex: 1 1 auto;
+    height: auto !important;
+    padding: 0 16px;
+  }
+  .bank-details-page {
+    padding: 34px 16px 76px;
+  }
+  .bank-detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .bank-navigation-toggle {
+    left: 12px;
+    bottom: 12px;
   }
 }
