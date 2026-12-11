@@ -92,8 +92,6 @@ const initialForm = {
   reunionHeads: "",
   requires80G: "",
   pan: "",
-  receiptPreference: "",
-  receiptAddress: "",
   remarks: "",
   donateAnonymously: false,
 };
@@ -115,13 +113,11 @@ export default function App() {
       const next = {
         ...current,
         [field]: value,
-        ...(field === "donationType" ? { project: "", reunionHeads: "", amount: "", requires80G: "", pan: "", receiptPreference: "", receiptAddress: "" } : {}),
+        ...(field === "donationType" ? { project: "", reunionHeads: "", amount: "", requires80G: "", pan: "" } : {}),
       };
       if (field === "amount" && Number(value) < 10000) {
         next.requires80G = "";
         next.pan = "";
-        next.receiptPreference = "";
-        next.receiptAddress = "";
       }
       return next;
     });
@@ -141,13 +137,10 @@ export default function App() {
     if (form.donationType === "reunion" && !form.reunionHeads) nextErrors.reunionHeads = "Choose the number of registrations.";
     if ((form.donationType === "odaa" || form.donationType === "corpus") && !form.remarks.trim()) nextErrors.remarks = "Please add the requested details.";
     if (!form.amount || donationAmount <= 0) nextErrors.amount = "Enter a valid donation amount.";
-    if (show80GOptions && !form.receiptPreference) nextErrors.receiptPreference = "Choose a receipt preference or opt out.";
-    if (show80GOptions && !form.pan.trim()) nextErrors.pan = "PAN details are required, even if you opt out of the receipt.";
-    if (show80GOptions && form.pan && !/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(form.pan.trim().toUpperCase())) {
+    if (show80GOptions && !form.requires80G) nextErrors.requires80G = "Please choose whether you need a Section 80G receipt.";
+    if (show80GOptions && form.requires80G === "yes" && !form.pan.trim()) nextErrors.pan = "Enter your PAN number to request a Section 80G receipt.";
+    if (show80GOptions && form.requires80G === "yes" && form.pan && !/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(form.pan.trim().toUpperCase())) {
       nextErrors.pan = "Enter a valid PAN number.";
-    }
-    if (show80GOptions && form.receiptPreference === "hardcopy" && !form.receiptAddress.trim()) {
-      nextErrors.receiptAddress = "Enter the postal address for the hardcopy receipt.";
     }
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
@@ -199,14 +192,16 @@ export default function App() {
       <section className="donor-main">
         <form className="donor-form" onSubmit={handleSubmit} noValidate>
           <div className="form-heading">
-            <span className="eyebrow">MAKE A CONTRIBUTION</span>
-            <h1>Support the future of IISc.</h1>
-            <p>Your contribution helps support research, education and meaningful initiatives at IISc.</p>
+            <img
+              className="giving-page-logo"
+              src="/logo%201.png"
+              alt="Indian Institute of Science"
+            />
           </div>
 
           <div className="form-columns">
             <section className="form-section personal-section">
-              <div className="section-heading-centered"><span className="section-icon"><Users size={17} /></span><div><h2>Donor information</h2><p>Tell us a little about yourself.</p></div></div>
+              <div className="section-heading-centered"><div><h2>Donor information</h2><p>Tell us a little about yourself.</p></div></div>
 
               <label className="field"><span>Full name <b>*</b></span><input value={form.name} onChange={(e) => update("name", e.target.value)} placeholder="Enter your full name" autoComplete="name" />{errors.name && <small className="field-error">{errors.name}</small>}</label>
               <div className="field-row">
@@ -226,10 +221,12 @@ export default function App() {
                 <span>Donate Anonymously</span>
               </label>
               <label className="field remarks-field"><span>Notes / remarks {form.donationType === "odaa" || form.donationType === "corpus" ? <b>*</b> : null}</span><textarea value={form.remarks} onChange={(e) => update("remarks", e.target.value)} placeholder={form.donationType === "odaa" ? "Add details about the project or purpose of your gift" : form.donationType === "reunion" ? "Add any registration or reunion-related notes" : "Add any designation or instructions for your contribution"} rows={2} />{errors.remarks && <small className="field-error">{errors.remarks}</small>}</label>
+              {form.donationType === "odaa" && <div className="remarks-guidance"><p className="required-remark">* Please include project-specific details in the Notes / remarks field.</p></div>}
+              {form.donationType === "corpus" && <div className="remarks-guidance"><p className="required-remark">* Include any designation or contribution details in the Notes / remarks field.</p></div>}
             </section>
 
             <section className="form-section contribution-section">
-              <div className="section-heading-centered"><span className="section-icon"><HeartHandshake size={18} /></span><div><h2>Your contribution</h2><p>Choose where and how you would like to give.</p></div></div>
+              <div className="section-heading-centered">s<div><h2>Your contribution</h2><p>Choose where and how you would like to give.</p></div></div>
 
               <div className="field donation-type-field">
                 <span className="field-label">Donation category <b>*</b></span>
@@ -267,15 +264,12 @@ export default function App() {
                   <div className="amount-input-wrap"><IndianRupee size={17} /><input type="number" min="1" step="1" value={form.amount} onChange={(e) => update("amount", e.target.value)} placeholder="Or enter a custom amount" /><small>INR</small></div>
                   {errors.amount && <small className="field-error">{errors.amount}</small>}
                 </div>
-                <p className="donation-helper">Donations under INR 1,000 will be acknowledged on email; no formal receipt will be issued for it.</p>
-                <p className="required-remark">* Please include project-specific details in the Notes / remarks field below.</p>
-                <p className="donation-helper">For projects not listed, please write to <a href="mailto:office.odaa@iisc.ac.in">office.odaa@iisc.ac.in</a>.</p>
               </>}
 
               {form.donationType === "reunion" && <>
                 <div className="reunion-rate">Registration per head: <strong>INR 2,000</strong> <span>(inclusive of 18% GST)</span></div>
                 <label className="field conditional-donation-field"><span>Number of registrations <b>*</b></span>
-                  <select value={form.reunionHeads} onChange={(e) => { const heads = e.target.value; const total = heads ? String(Number(heads) * 2000) : ""; setForm((current) => ({ ...current, reunionHeads: heads, amount: total, requires80G: Number(total) >= 10000 ? current.requires80G : "", pan: Number(total) >= 10000 ? current.pan : "", receiptPreference: Number(total) >= 10000 ? current.receiptPreference : "", receiptAddress: Number(total) >= 10000 ? current.receiptAddress : "" })); setErrors((current) => ({ ...current, reunionHeads: "", requires80G: "", pan: "" })); }}><option value="">-- Select number of registrations --</option>{Array.from({length: 10}, (_, i) => i + 1).map((n) => <option key={n} value={String(n)}>{n} {n === 1 ? "person" : "people"} — ₹{(n * 2000).toLocaleString("en-IN")}</option>)}</select>
+                  <select value={form.reunionHeads} onChange={(e) => { const heads = e.target.value; const total = heads ? String(Number(heads) * 2000) : ""; setForm((current) => ({ ...current, reunionHeads: heads, amount: total, requires80G: Number(total) >= 10000 ? current.requires80G : "", pan: Number(total) >= 10000 ? current.pan : "" })); setErrors((current) => ({ ...current, reunionHeads: "", requires80G: "", pan: "" })); }}><option value="">-- Select number of registrations --</option>{Array.from({length: 10}, (_, i) => i + 1).map((n) => <option key={n} value={String(n)}>{n} {n === 1 ? "person" : "people"} — ₹{(n * 2000).toLocaleString("en-IN")}</option>)}</select>
                   {errors.reunionHeads && <small className="field-error">{errors.reunionHeads}</small>}
                 </label>
                 <div className="field amount-field"><span>Total contribution <b>*</b></span><div className="amount-input-wrap"><IndianRupee size={17} /><input type="text" value={form.amount ? Number(form.amount).toLocaleString("en-IN") : ""} placeholder="Calculated from registrations" readOnly /><small>INR</small></div>{errors.amount && <small className="field-error">{errors.amount}</small>}</div>
@@ -294,31 +288,23 @@ export default function App() {
                   <div className="amount-input-wrap"><IndianRupee size={17} /><input type="number" min="1" step="1" value={form.amount} onChange={(e) => update("amount", e.target.value)} placeholder="Or enter a custom amount" /><small>INR</small></div>
                   {errors.amount && <small className="field-error">{errors.amount}</small>}
                 </div>
-                <p className="donation-helper">Donations under INR 1000 will be acknowledged on email; no formal receipt will be issued for it.</p>
-                <p className="required-remark">* Include any designation or contribution details in the Notes / remarks field.</p>
               </>}
 
+              {(form.donationType === "odaa" || form.donationType === "corpus") && <div className="contribution-amount-notes">
+                <p>Donations under INR 1,000 will be acknowledged by email; no formal receipt will be issued.</p>
+                {form.donationType === "odaa" && <p>For projects not listed, please write to <a href="mailto:office.odaa@iisc.ac.in"><strong>office.odaa@iisc.ac.in</strong></a>.</p>}
+              </div>}
+
               {show80GOptions && <>
-                <div className="receipt-preferences">
-                  <div className="receipt-preferences-heading">Receipt preference <b>*</b></div>
-                  <div className="receipt-choice-options" role="radiogroup" aria-label="Receipt preference">
-                    <label className={form.receiptPreference === "softcopy" ? "selected" : ""}>
-                      <input type="radio" name="receiptPreference" checked={form.receiptPreference === "softcopy"} onChange={() => update("receiptPreference", "softcopy")} />
-                      <span><strong>Softcopy</strong><small>Send receipt to email</small></span>
-                    </label>
-                    <label className={form.receiptPreference === "hardcopy" ? "selected" : ""}>
-                      <input type="radio" name="receiptPreference" checked={form.receiptPreference === "hardcopy"} onChange={() => update("receiptPreference", "hardcopy")} />
-                      <span><strong>Hardcopy</strong><small>Post a physical receipt</small></span>
-                    </label>
-                    <label className={form.receiptPreference === "optout" ? "selected" : ""}>
-                      <input type="radio" name="receiptPreference" checked={form.receiptPreference === "optout"} onChange={() => update("receiptPreference", "optout")} />
-                      <span><strong>Opt out from receipt</strong><small>No receipt required</small></span>
-                    </label>
+                <div className="inline-question receipt-question">
+                  <span>Would you like a Section 80G receipt?</span>
+                  <div className="radio-options">
+                    <label><input type="radio" name="requires80G" checked={form.requires80G === "yes"} onChange={() => { update("requires80G", "yes"); }} /> Yes</label>
+                    <label><input type="radio" name="requires80G" checked={form.requires80G === "no"} onChange={() => { setForm((current) => ({ ...current, requires80G: "no", pan: "" })); setErrors((current) => ({ ...current, requires80G: "", pan: "" })); }} /> No</label>
                   </div>
-                  {errors.receiptPreference && <small className="field-error">{errors.receiptPreference}</small>}
                 </div>
-                <label className="field"><span>PAN number <b>*</b></span><input value={form.pan} onChange={(e) => update("pan", e.target.value.toUpperCase())} placeholder="ABCDE1234F" maxLength={10} />{errors.pan && <small className="field-error">{errors.pan}</small>}<small className="field-hint">PAN details are required even if you opt out of receiving a receipt.</small></label>
-                {form.receiptPreference === "hardcopy" && <label className="field"><span>Postal address for hardcopy receipt <b>*</b></span><textarea value={form.receiptAddress} onChange={(e) => update("receiptAddress", e.target.value)} placeholder="Enter the complete address for delivery" rows={2} />{errors.receiptAddress && <small className="field-error">{errors.receiptAddress}</small>}</label>}
+                {errors.requires80G && <small className="field-error">{errors.requires80G}</small>}
+                {form.requires80G === "yes" && <label className="field"><span>PAN number <b>*</b></span><input value={form.pan} onChange={(e) => update("pan", e.target.value.toUpperCase())} placeholder="ABCDE1234F" maxLength={10} />{errors.pan && <small className="field-error">{errors.pan}</small>}</label>}
               </>}
             </section>
           </div>

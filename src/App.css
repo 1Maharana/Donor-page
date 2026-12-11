@@ -912,3 +912,51 @@ body { min-width: 320px; }
 .personal-section .field-label {
   align-self: flex-start;
 }
+
+
+/* Donation guidance is grouped with Notes / remarks in the donor panel. */
+.remarks-guidance { margin-top: 7px; }
+.remarks-guidance p { margin: 4px 0; }
+.receipt-question { margin-top: 12px; }
+
+
+/* Replace the giving-page headline and subtitle with the IISc logo. */
+.form-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 76px;
+  margin: 0 0 18px;
+  text-align: center;
+}
+.giving-page-logo {
+  display: block;
+  width: min(100%, 250px);
+  height: 72px;
+  object-fit: contain;
+  object-position: center;
+}
+@media (max-width: 650px) {
+  .form-heading { min-height: 64px; margin-bottom: 15px; }
+  .giving-page-logo { width: min(100%, 220px); height: 60px; }
+}
+
+
+/* Donation guidance belongs below the amount controls in the contribution panel. */
+.contribution-amount-notes {
+  margin: 8px 0 14px;
+  color: #737b80;
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: left;
+}
+.contribution-amount-notes p {
+  margin: 0 0 5px;
+}
+.contribution-amount-notes a {
+  color: #263f50;
+  text-decoration: none;
+}
+.contribution-amount-notes a:hover {
+  text-decoration: underline;
+}
