@@ -92,6 +92,8 @@ const initialForm = {
   reunionHeads: "",
   requires80G: "",
   pan: "",
+  receiptPreference: "",
+  receiptAddress: "",
   remarks: "",
   donateAnonymously: false,
 };
@@ -113,11 +115,13 @@ export default function App() {
       const next = {
         ...current,
         [field]: value,
-        ...(field === "donationType" ? { project: "", reunionHeads: "", amount: "", requires80G: "", pan: "" } : {}),
+        ...(field === "donationType" ? { project: "", reunionHeads: "", amount: "", requires80G: "", pan: "", receiptPreference: "", receiptAddress: "" } : {}),
       };
-      if (field === "amount" && Number(value) <= 10000) {
+      if (field === "amount" && Number(value) < 10000) {
         next.requires80G = "";
         next.pan = "";
+        next.receiptPreference = "";
+        next.receiptAddress = "";
       }
       return next;
     });
@@ -125,7 +129,7 @@ export default function App() {
   };
 
   const donationAmount = Number(form.amount) || 0;
-  const show80GOptions = donationAmount > 10000;
+  const show80GOptions = donationAmount >= 10000;
 
   const validate = () => {
     const nextErrors = {};
@@ -137,10 +141,13 @@ export default function App() {
     if (form.donationType === "reunion" && !form.reunionHeads) nextErrors.reunionHeads = "Choose the number of registrations.";
     if ((form.donationType === "odaa" || form.donationType === "corpus") && !form.remarks.trim()) nextErrors.remarks = "Please add the requested details.";
     if (!form.amount || donationAmount <= 0) nextErrors.amount = "Enter a valid donation amount.";
-    if (show80GOptions && !form.requires80G) nextErrors.requires80G = "Please choose whether you need a Section 80G receipt.";
-    if (show80GOptions && form.requires80G === "yes" && !form.pan.trim()) nextErrors.pan = "Enter your PAN number to request a Section 80G receipt.";
-    if (show80GOptions && form.requires80G === "yes" && form.pan && !/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(form.pan.trim().toUpperCase())) {
+    if (show80GOptions && !form.receiptPreference) nextErrors.receiptPreference = "Choose a receipt preference or opt out.";
+    if (show80GOptions && !form.pan.trim()) nextErrors.pan = "PAN details are required, even if you opt out of the receipt.";
+    if (show80GOptions && form.pan && !/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(form.pan.trim().toUpperCase())) {
       nextErrors.pan = "Enter a valid PAN number.";
+    }
+    if (show80GOptions && form.receiptPreference === "hardcopy" && !form.receiptAddress.trim()) {
+      nextErrors.receiptAddress = "Enter the postal address for the hardcopy receipt.";
     }
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
@@ -251,7 +258,7 @@ export default function App() {
                 <div className="field amount-field">
                   <span>Donation amount <b>*</b></span>
                   <div className="amount-presets" role="group" aria-label="Suggested donation amounts">
-                    {[500, 1000, 2500, 5000, 10000, 25000].map((amount) => (
+                    {[10000, 25000, 50000, 100000].map((amount) => (
                       <button key={amount} type="button" className={`amount-preset ${Number(form.amount) === amount ? "selected" : ""}`} aria-pressed={Number(form.amount) === amount} onClick={() => update("amount", String(amount))}>
                         ₹{amount.toLocaleString("en-IN")}
                       </button>
@@ -268,7 +275,7 @@ export default function App() {
               {form.donationType === "reunion" && <>
                 <div className="reunion-rate">Registration per head: <strong>INR 2,000</strong> <span>(inclusive of 18% GST)</span></div>
                 <label className="field conditional-donation-field"><span>Number of registrations <b>*</b></span>
-                  <select value={form.reunionHeads} onChange={(e) => { const heads = e.target.value; const total = heads ? String(Number(heads) * 2000) : ""; setForm((current) => ({ ...current, reunionHeads: heads, amount: total, requires80G: Number(total) > 10000 ? current.requires80G : "", pan: Number(total) > 10000 ? current.pan : "" })); setErrors((current) => ({ ...current, reunionHeads: "", requires80G: "", pan: "" })); }}><option value="">-- Select number of registrations --</option>{Array.from({length: 10}, (_, i) => i + 1).map((n) => <option key={n} value={String(n)}>{n} {n === 1 ? "person" : "people"} — ₹{(n * 2000).toLocaleString("en-IN")}</option>)}</select>
+                  <select value={form.reunionHeads} onChange={(e) => { const heads = e.target.value; const total = heads ? String(Number(heads) * 2000) : ""; setForm((current) => ({ ...current, reunionHeads: heads, amount: total, requires80G: Number(total) >= 10000 ? current.requires80G : "", pan: Number(total) >= 10000 ? current.pan : "", receiptPreference: Number(total) >= 10000 ? current.receiptPreference : "", receiptAddress: Number(total) >= 10000 ? current.receiptAddress : "" })); setErrors((current) => ({ ...current, reunionHeads: "", requires80G: "", pan: "" })); }}><option value="">-- Select number of registrations --</option>{Array.from({length: 10}, (_, i) => i + 1).map((n) => <option key={n} value={String(n)}>{n} {n === 1 ? "person" : "people"} — ₹{(n * 2000).toLocaleString("en-IN")}</option>)}</select>
                   {errors.reunionHeads && <small className="field-error">{errors.reunionHeads}</small>}
                 </label>
                 <div className="field amount-field"><span>Total contribution <b>*</b></span><div className="amount-input-wrap"><IndianRupee size={17} /><input type="text" value={form.amount ? Number(form.amount).toLocaleString("en-IN") : ""} placeholder="Calculated from registrations" readOnly /><small>INR</small></div>{errors.amount && <small className="field-error">{errors.amount}</small>}</div>
@@ -278,7 +285,7 @@ export default function App() {
                 <div className="field amount-field">
                   <span>Donation amount <b>*</b></span>
                   <div className="amount-presets" role="group" aria-label="Suggested donation amounts">
-                    {[500, 1000, 2500, 5000, 10000, 25000].map((amount) => (
+                    {[10000, 25000, 50000, 100000].map((amount) => (
                       <button key={amount} type="button" className={`amount-preset ${Number(form.amount) === amount ? "selected" : ""}`} aria-pressed={Number(form.amount) === amount} onClick={() => update("amount", String(amount))}>
                         ₹{amount.toLocaleString("en-IN")}
                       </button>
@@ -292,9 +299,26 @@ export default function App() {
               </>}
 
               {show80GOptions && <>
-                <div className="inline-question receipt-question"><span>Would you like to obtain a Section 80G receipt?</span><div className="radio-options"><label><input type="radio" name="requires80G" checked={form.requires80G === "yes"} onChange={() => update("requires80G", "yes")} /> Yes</label><label><input type="radio" name="requires80G" checked={form.requires80G === "no"} onChange={() => update("requires80G", "no")} /> No</label></div></div>
-                {errors.requires80G && <small className="field-error">{errors.requires80G}</small>}
-                {form.requires80G === "yes" && <label className="field"><span>PAN number <b>*</b></span><input value={form.pan} onChange={(e) => update("pan", e.target.value.toUpperCase())} placeholder="ABCDE1234F" maxLength={10} />{errors.pan && <small className="field-error">{errors.pan}</small>}</label>}
+                <div className="receipt-preferences">
+                  <div className="receipt-preferences-heading">Receipt preference <b>*</b></div>
+                  <div className="receipt-choice-options" role="radiogroup" aria-label="Receipt preference">
+                    <label className={form.receiptPreference === "softcopy" ? "selected" : ""}>
+                      <input type="radio" name="receiptPreference" checked={form.receiptPreference === "softcopy"} onChange={() => update("receiptPreference", "softcopy")} />
+                      <span><strong>Softcopy</strong><small>Send receipt to email</small></span>
+                    </label>
+                    <label className={form.receiptPreference === "hardcopy" ? "selected" : ""}>
+                      <input type="radio" name="receiptPreference" checked={form.receiptPreference === "hardcopy"} onChange={() => update("receiptPreference", "hardcopy")} />
+                      <span><strong>Hardcopy</strong><small>Post a physical receipt</small></span>
+                    </label>
+                    <label className={form.receiptPreference === "optout" ? "selected" : ""}>
+                      <input type="radio" name="receiptPreference" checked={form.receiptPreference === "optout"} onChange={() => update("receiptPreference", "optout")} />
+                      <span><strong>Opt out from receipt</strong><small>No receipt required</small></span>
+                    </label>
+                  </div>
+                  {errors.receiptPreference && <small className="field-error">{errors.receiptPreference}</small>}
+                </div>
+                <label className="field"><span>PAN number <b>*</b></span><input value={form.pan} onChange={(e) => update("pan", e.target.value.toUpperCase())} placeholder="ABCDE1234F" maxLength={10} />{errors.pan && <small className="field-error">{errors.pan}</small>}<small className="field-hint">PAN details are required even if you opt out of receiving a receipt.</small></label>
+                {form.receiptPreference === "hardcopy" && <label className="field"><span>Postal address for hardcopy receipt <b>*</b></span><textarea value={form.receiptAddress} onChange={(e) => update("receiptAddress", e.target.value)} placeholder="Enter the complete address for delivery" rows={2} />{errors.receiptAddress && <small className="field-error">{errors.receiptAddress}</small>}</label>}
               </>}
             </section>
           </div>
