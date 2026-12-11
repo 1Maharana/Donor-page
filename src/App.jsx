@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   Landmark, HeartHandshake, Users, GraduationCap, Building2,
-  CreditCard, IndianRupee, ArrowUpRight, ChevronLeft, ChevronRight
+  CreditCard, IndianRupee, ArrowUpRight, ChevronLeft, ChevronRight, ArrowDown, ArrowUp
 } from "lucide-react";
 import "./App.css";
 
@@ -100,12 +100,38 @@ export default function App() {
   const [slideIndex, setSlideIndex] = useState(0);
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
+  const [showBankDetails, setShowBankDetails] = useState(false);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
       setSlideIndex((current) => (current + 1) % slides.length);
     }, 5000);
     return () => window.clearInterval(timer);
+  }, []);
+
+  // Lock manual page scrolling on the donation form. The BANK control still
+  // performs the intentional programmatic scroll to the bank-details section.
+  useEffect(() => {
+    // Keep both full-screen views fixed. Only the BANK / BACK TO FORM control
+    // is allowed to change sections through its programmatic scrollIntoView.
+    const preventManualScroll = (event) => {
+      event.preventDefault();
+    };
+    const preventScrollKeys = (event) => {
+      const scrollKeys = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
+      if (scrollKeys.includes(event.key) && !["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(event.target?.tagName)) {
+        event.preventDefault();
+      }
+    };
+
+    window.addEventListener("wheel", preventManualScroll, { passive: false });
+    window.addEventListener("touchmove", preventManualScroll, { passive: false });
+    window.addEventListener("keydown", preventScrollKeys);
+    return () => {
+      window.removeEventListener("wheel", preventManualScroll);
+      window.removeEventListener("touchmove", preventManualScroll);
+      window.removeEventListener("keydown", preventScrollKeys);
+    };
   }, []);
 
   const update = (field, value) => {
@@ -157,8 +183,19 @@ export default function App() {
     setSlideIndex((current) => (current + direction + slides.length) % slides.length);
   };
 
+  const navigateToBankDetails = () => {
+    setShowBankDetails(true);
+    window.setTimeout(() => document.getElementById("bank-details-section")?.scrollIntoView({ behavior: "smooth", block: "start" }), 40);
+  };
+
+  const navigateToDonationForm = () => {
+    setShowBankDetails(false);
+    document.getElementById("donation-form-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
-    <main className="donor-page">
+    <div className="donation-page-stack">
+      <main className="donor-page">
       <aside className="promo-panel" aria-label="IISc giving highlights">
         {slides.map((slide, index) => (
           <div
@@ -189,7 +226,7 @@ export default function App() {
         </a>
       </aside>
 
-      <section className="donor-main">
+      <section className="donor-main" id="donation-form-section">
         <form className="donor-form" onSubmit={handleSubmit} noValidate>
           <div className="form-heading">
             <img
@@ -201,7 +238,7 @@ export default function App() {
 
           <div className="form-columns">
             <section className="form-section personal-section">
-              <div className="section-heading-centered"><div><h2>Donor information</h2><p>Tell us a little about yourself.</p></div></div>
+              <div className="section-heading-centered"><span className="section-icon"><Users size={17} /></span><div><h2>Donor information</h2><p>Tell us a little about yourself.</p></div></div>
 
               <label className="field"><span>Full name <b>*</b></span><input value={form.name} onChange={(e) => update("name", e.target.value)} placeholder="Enter your full name" autoComplete="name" />{errors.name && <small className="field-error">{errors.name}</small>}</label>
               <div className="field-row">
@@ -226,7 +263,7 @@ export default function App() {
             </section>
 
             <section className="form-section contribution-section">
-              <div className="section-heading-centered">s<div><h2>Your contribution</h2><p>Choose where and how you would like to give.</p></div></div>
+              <div className="section-heading-centered"><span className="section-icon"><HeartHandshake size={18} /></span><div><h2>Your contribution</h2><p>Choose where and how you would like to give.</p></div></div>
 
               <div className="field donation-type-field">
                 <span className="field-label">Donation category <b>*</b></span>
@@ -315,6 +352,52 @@ export default function App() {
           </div>
         </form>
       </section>
-    </main>
+      </main>
+
+      <section className="bank-details-page" id="bank-details-section" aria-label="Bank transfer details">
+        <div className="bank-details-content">
+          <div className="bank-details-brand">
+            <img src="/logo%201.png" alt="Indian Institute of Science" />
+          </div>
+          <p className="bank-kicker">ALTERNATIVE PAYMENT METHOD</p>
+          <h1>Bank transfer details</h1>
+          <p className="bank-intro">You can make your contribution directly to the Institute using the bank details below.</p>
+
+          <div className="bank-details-card">
+            <div className="bank-card-heading">
+              <div><span className="bank-card-eyebrow">IISc · ODAA</span><h2>Account information</h2></div>
+              <Landmark size={25} />
+            </div>
+            <div className="bank-detail-grid">
+              {[
+                ["Account name", "To be provided by IISc"],
+                ["Bank name", "To be provided by IISc"],
+                ["Branch", "To be provided by IISc"],
+                ["Account number", "To be provided by IISc"],
+                ["Account type", "To be provided by IISc"],
+                ["IFSC code", "To be provided by IISc"],
+                ["SWIFT / BIC code", "If applicable — to be provided by IISc"],
+                ["MICR code", "If applicable — to be provided by IISc"],
+              ].map(([label, value]) => <div className="bank-detail-item" key={label}><span>{label}</span><strong>{value}</strong></div>)}
+            </div>
+            <div className="bank-transfer-note">
+              <strong>Important</strong>
+              <p>Please verify the account details with the IISc ODAA office before initiating a bank transfer. Mention your name and donation purpose in the transfer remarks, and contact the office to confirm the process for sharing your transaction reference.</p>
+            </div>
+          </div>
+          <p className="bank-contact">For assistance, contact <a href="mailto:office.odaa@iisc.ac.in">office.odaa@iisc.ac.in</a>.</p>
+        </div>
+      </section>
+
+      <button
+        type="button"
+        className={`bank-navigation-toggle ${showBankDetails ? "back-mode" : ""}`}
+        onClick={showBankDetails ? navigateToDonationForm : navigateToBankDetails}
+        aria-label={showBankDetails ? "Scroll back to donation form" : "Scroll down to bank details"}
+      >
+        <span>{showBankDetails ? "BACK TO FORM" : "BANK"}</span>
+        {showBankDetails ? <ArrowUp size={22} /> : <ArrowDown size={22} />}
+      </button>
+    </div>
   );
 }

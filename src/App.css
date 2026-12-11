@@ -960,3 +960,234 @@ body { min-width: 320px; }
 .contribution-amount-notes a:hover {
   text-decoration: underline;
 }
+
+
+/* Full-screen bank details view with a persistent form/bank navigation control. */
+.donation-page-stack {
+  width: 100%;
+  height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior-y: contain;
+}
+.donor-page,
+.bank-details-page {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.bank-details-page {
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 54px 7vw;
+  background: #f4f5f5;
+  color: #202b31;
+}
+.bank-details-content {
+  width: min(920px, 100%);
+  margin: 0 auto;
+}
+.bank-details-brand {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.bank-details-brand img {
+  width: min(190px, 34vw);
+  max-height: 72px;
+  object-fit: contain;
+}
+.bank-kicker {
+  margin: 0 0 8px;
+  color: #8b6b35;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.bank-details-content > h1 {
+  margin: 0;
+  color: #1b384c;
+  text-align: center;
+  font-size: clamp(27px, 3vw, 40px);
+  letter-spacing: -.8px;
+}
+.bank-intro {
+  margin: 9px auto 25px;
+  max-width: 620px;
+  color: #68747b;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.bank-details-card {
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid #e0e4e6;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 10px 32px rgba(20, 38, 48, .06);
+}
+.bank-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e9edef;
+  color: #1b384c;
+}
+.bank-card-heading h2 {
+  margin: 4px 0 0;
+  font-size: 19px;
+}
+.bank-card-eyebrow {
+  color: #8b6b35;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+.bank-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 26px;
+}
+.bank-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid #edf0f1;
+}
+.bank-detail-item span {
+  color: #7b858a;
+  font-size: 10px;
+  font-weight: 600;
+}
+.bank-detail-item strong {
+  color: #283941;
+  font-size: 13px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.bank-transfer-note {
+  margin-top: 18px;
+  padding: 13px 15px;
+  border-left: 3px solid #b28b4c;
+  border-radius: 3px;
+  background: #f8f7f3;
+}
+.bank-transfer-note strong {
+  color: #6d552f;
+  font-size: 11px;
+}
+.bank-transfer-note p {
+  margin: 5px 0 0;
+  color: #667178;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.bank-contact {
+  margin: 15px 0 0;
+  color: #727d82;
+  text-align: center;
+  font-size: 11px;
+}
+.bank-contact a {
+  color: #1b384c;
+  font-weight: 700;
+  text-decoration: none;
+}
+.bank-navigation-toggle {
+  position: fixed;
+  z-index: 1000;
+  left: calc(18.5% + 12px);
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 42px;
+  padding: 9px 7px;
+  border: 1px solid #d8dde0;
+  border-radius: 4px;
+  background: rgba(255,255,255,.96);
+  color: #d11f2a;
+  box-shadow: 0 3px 12px rgba(0,0,0,.08);
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.bank-navigation-toggle:hover {
+  background: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 16px rgba(0,0,0,.12);
+}
+.bank-navigation-toggle span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.bank-navigation-toggle.back-mode {
+  color: #1b384c;
+}
+@media (max-width: 900px) {
+  .bank-navigation-toggle { left: 202px; }
+  .bank-details-page { padding: 42px 28px; }
+}
+@media (max-width: 650px) {
+  .donation-page-stack { scroll-snap-type: y mandatory; }
+  .bank-navigation-toggle { left: 12px; bottom: 12px; min-width: 38px; padding: 7px 5px; }
+  .bank-navigation-toggle span { font-size: 10px; }
+  .bank-details-page { min-height: 100vh; padding: 38px 16px 70px; }
+  .bank-detail-grid { grid-template-columns: 1fr; }
+  .bank-details-brand img { max-height: 58px; }
+}
+
+
+/* Lock the donor page against manual scrolling; navigation button still scrolls programmatically. */
+html, body, #root {
+  height: 100%;
+  overflow: hidden !important;
+}
+.donation-page-stack {
+  height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior: none;
+}
+.donation-page-stack::-webkit-scrollbar {
+  display: none;
+}
+.donor-main {
+  overflow: hidden !important;
+}
+@media (max-width: 900px) {
+  html, body, #root {
+    height: 100%;
+    overflow: hidden !important;
+  }
+  .donation-page-stack {
+    height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .donor-page {
+    height: 100vh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+  .donor-main {
+    height: 100vh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+}
