@@ -218,7 +218,7 @@ export default function App() {
 
           <div className="form-columns">
             <section className="form-section personal-section">
-              <div className="section-heading-centered"><span className="section-icon"><Users size={17} /></span><div><h2>Donor information</h2><p>Tell us a little about yourself.</p></div></div>
+              <div className="section-heading-centered"><div><h2>Donor information</h2><p>Tell us a little about yourself.</p></div></div>
 
               <label className="field"><span>Full name <b>*</b></span><input value={form.name} onChange={(e) => update("name", e.target.value)} placeholder="Enter your full name" autoComplete="name" />{errors.name && <small className="field-error">{errors.name}</small>}</label>
               <div className="field-row">
@@ -243,7 +243,7 @@ export default function App() {
             </section>
 
             <section className="form-section contribution-section">
-              <div className="section-heading-centered"><span className="section-icon"><HeartHandshake size={18} /></span><div><h2>Your contribution</h2><p>Choose where and how you would like to give.</p></div></div>
+              <div className="section-heading-centered"><div><h2>Your contribution</h2><p>Choose where and how you would like to give.</p></div></div>
 
               <div className="field donation-type-field">
                 <span className="field-label">Donation category <b>*</b></span>
