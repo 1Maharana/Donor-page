@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import {
-  Landmark, HeartHandshake, Users, GraduationCap, Building2,
-  CreditCard, IndianRupee, ArrowUpRight, ChevronLeft, ChevronRight, ArrowDown, ArrowUp
+  Landmark, HeartHandshake, GraduationCap, 
+  CreditCard, IndianRupee, ArrowUpRight, ChevronLeft, ChevronRight, 
 } from "lucide-react";
 import "./App.css";
 
@@ -83,6 +83,12 @@ const initialForm = {
   email: "",
   phone: "",
   address: "",
+  addressLine2: "",
+  city: "",
+  state: "",
+  pincode: "",
+  country: "India",
+  receiptPreference: "",
   isAlumni: "yes",
   department: "",
   graduationYear: "",
@@ -100,7 +106,9 @@ export default function App() {
   const [slideIndex, setSlideIndex] = useState(0);
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
-  const [showBankDetails, setShowBankDetails] = useState(false);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => setReady(false), [form]);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -109,8 +117,6 @@ export default function App() {
     return () => window.clearInterval(timer);
   }, []);
 
-  // Lock manual page scrolling on the donation form. The BANK control still
-  // performs the intentional programmatic scroll to the bank-details section.
   const update = (field, value) => {
     setForm((current) => {
       const next = {
@@ -141,9 +147,17 @@ export default function App() {
     if ((form.donationType === "odaa" || form.donationType === "corpus") && !form.remarks.trim()) nextErrors.remarks = "Please add the requested details.";
     if (!form.amount || donationAmount <= 0) nextErrors.amount = "Enter a valid donation amount.";
     if (show80GOptions && !form.requires80G) nextErrors.requires80G = "Please choose whether you need a Section 80G receipt.";
-    if (show80GOptions && form.requires80G === "yes" && !form.pan.trim()) nextErrors.pan = "Enter your PAN number to request a Section 80G receipt.";
-    if (show80GOptions && form.requires80G === "yes" && form.pan && !/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(form.pan.trim().toUpperCase())) {
+    if (!form.pan.trim()) nextErrors.pan = "Enter your PAN number.";
+    if (form.pan && !/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(form.pan.trim().toUpperCase())) {
       nextErrors.pan = "Enter a valid PAN number.";
+    }
+    if (!form.receiptPreference) nextErrors.receiptPreference = "Choose a receipt delivery preference.";
+    if (form.receiptPreference === "hardcopy") {
+      if (!form.address.trim()) nextErrors.address = "Enter your postal address.";
+      if (!form.city.trim()) nextErrors.city = "Enter your city.";
+      if (!form.state.trim()) nextErrors.state = "Enter your state.";
+      if (!/^\d{6}$/.test(form.pincode.trim())) nextErrors.pincode = "Enter a valid 6-digit PIN code.";
+      if (!form.country.trim()) nextErrors.country = "Enter your country.";
     }
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
@@ -152,30 +166,16 @@ export default function App() {
   const handleSubmit = (event) => {
     event.preventDefault();
     if (!validate()) return;
-    // This UI does not submit donor data or process payment. Connect the approved IISc API/payment flow here.
-    window.alert("Your details are ready. Connect the approved IISc donor and payment integration before accepting live donations.");
+    // Nothing is sent or charged yet. Connect the approved IISc donor and payment flow here.
+    setReady(true);
   };
 
   const goToSlide = (direction) => {
     setSlideIndex((current) => (current + direction + slides.length) % slides.length);
   };
 
-  const navigateToBankDetails = () => {
-    setShowBankDetails(true);
-    const stack = document.querySelector(".donation-page-stack");
-    const target = document.getElementById("bank-details-section");
-    if (stack && target) stack.scrollTo({ top: target.offsetTop, behavior: "smooth" });
-  };
-
-  const navigateToDonationForm = () => {
-    setShowBankDetails(false);
-    const stack = document.querySelector(".donation-page-stack");
-    if (stack) stack.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
-    <div className="donation-page-stack">
-      <main className="donor-page" id="donation-form-section">
+    <main className="donor-page">
       <aside className="promo-panel" aria-label="IISc giving highlights">
         {slides.map((slide, index) => (
           <div
@@ -206,7 +206,7 @@ export default function App() {
         </a>
       </aside>
 
-      <section className="donor-main" id="donation-form-section">
+      <section className="donor-main">
         <form className="donor-form" onSubmit={handleSubmit} noValidate>
           <div className="form-heading">
             <img
@@ -217,35 +217,9 @@ export default function App() {
           </div>
 
           <div className="form-columns">
-            <section className="form-section personal-section">
-              <div className="section-heading-centered"><div><h2>Donor information</h2><p>Tell us a little about yourself.</p></div></div>
-
-              <label className="field"><span>Full name <b>*</b></span><input value={form.name} onChange={(e) => update("name", e.target.value)} placeholder="Enter your full name" autoComplete="name" />{errors.name && <small className="field-error">{errors.name}</small>}</label>
-              <div className="field-row">
-                <label className="field"><span>Email address <b>*</b></span><input type="email" value={form.email} onChange={(e) => update("email", e.target.value)} placeholder="name@example.com" autoComplete="email" />{errors.email && <small className="field-error">{errors.email}</small>}</label>
-                <label className="field"><span>Mobile number <b>*</b></span><input type="tel" value={form.phone} onChange={(e) => update("phone", e.target.value)} placeholder="10-digit mobile number" maxLength={10} autoComplete="tel" />{errors.phone && <small className="field-error">{errors.phone}</small>}</label>
-              </div>
-              <label className="field"><span>Address</span><input value={form.address} onChange={(e) => update("address", e.target.value)} placeholder="Enter your address" autoComplete="street-address" /></label>
-
-              <div className="inline-question"><span>Are you an alumnus of IISc?</span><div className="radio-options"><label><input type="radio" name="isAlumni" checked={form.isAlumni === "yes"} onChange={() => update("isAlumni", "yes")} /> Yes</label><label><input type="radio" name="isAlumni" checked={form.isAlumni === "no"} onChange={() => update("isAlumni", "no")} /> No</label></div></div>
-              {form.isAlumni === "yes" && <div className="field-row alumni-fields"><label className="field"><span>Department</span><select value={form.department} onChange={(e) => update("department", e.target.value)}><option value="">-- Select Department --</option>{departmentOptions.map((department) => <option key={department} value={department}>{department}</option>)}</select></label><label className="field"><span>Year of graduation</span><select value={form.graduationYear} onChange={(e) => update("graduationYear", e.target.value)}><option value="">-- Select Year --</option>{graduationYears.map((year) => <option key={year} value={String(year)}>{year}</option>)}</select></label></div>}
-              <label className="anonymous-option">
-                <input
-                  type="checkbox"
-                  checked={form.donateAnonymously}
-                  onChange={(e) => update("donateAnonymously", e.target.checked)}
-                />
-                <span>Donate Anonymously</span>
-              </label>
-              <label className="field remarks-field"><span>Notes / remarks {form.donationType === "odaa" || form.donationType === "corpus" ? <b>*</b> : null}</span><textarea value={form.remarks} onChange={(e) => update("remarks", e.target.value)} placeholder={form.donationType === "odaa" ? "Add details about the project or purpose of your gift" : form.donationType === "reunion" ? "Add any registration or reunion-related notes" : "Add any designation or instructions for your contribution"} rows={2} />{errors.remarks && <small className="field-error">{errors.remarks}</small>}</label>
-              {form.donationType === "odaa" && <div className="remarks-guidance"><p className="required-remark">* Please include project-specific details in the Notes / remarks field.</p></div>}
-              {form.donationType === "corpus" && <div className="remarks-guidance"><p className="required-remark">* Include any designation or contribution details in the Notes / remarks field.</p></div>}
-            </section>
-
-            <section className="form-section contribution-section">
-              <div className="section-heading-centered"><div><h2>Your contribution</h2><p>Choose where and how you would like to give.</p></div></div>
-
-              <div className="field donation-type-field">
+<section className="form-section">
+<header className="step-head"><span>1</span><div><h2>Your gift</h2><p>Choose where and how much to give.</p></div></header>
+<div className="field donation-type-field">
                 <span className="field-label">Donation category <b>*</b></span>
                 <div className="category-options" role="radiogroup" aria-label="Donation category">
                   <label className={form.donationType === "odaa" ? "selected" : ""}>
@@ -272,7 +246,7 @@ export default function App() {
                 <div className="field amount-field">
                   <span>Donation amount <b>*</b></span>
                   <div className="amount-presets" role="group" aria-label="Suggested donation amounts">
-                    {[10000, 25000, 50000, 100000].map((amount) => (
+                    {[10000, 25000, 50000].map((amount) => (
                       <button key={amount} type="button" className={`amount-preset ${Number(form.amount) === amount ? "selected" : ""}`} aria-pressed={Number(form.amount) === amount} onClick={() => update("amount", String(amount))}>
                         ₹{amount.toLocaleString("en-IN")}
                       </button>
@@ -296,7 +270,7 @@ export default function App() {
                 <div className="field amount-field">
                   <span>Donation amount <b>*</b></span>
                   <div className="amount-presets" role="group" aria-label="Suggested donation amounts">
-                    {[10000, 25000, 50000, 100000].map((amount) => (
+                    {[10000, 25000, 50000].map((amount) => (
                       <button key={amount} type="button" className={`amount-preset ${Number(form.amount) === amount ? "selected" : ""}`} aria-pressed={Number(form.amount) === amount} onClick={() => update("amount", String(amount))}>
                         ₹{amount.toLocaleString("en-IN")}
                       </button>
@@ -312,73 +286,76 @@ export default function App() {
                 {form.donationType === "odaa" && <p>For projects not listed, please write to <a href="mailto:office.odaa@iisc.ac.in"><strong>office.odaa@iisc.ac.in</strong></a>.</p>}
               </div>}
 
+              <label className="field remarks-field"><span>Notes / remarks {form.donationType === "odaa" || form.donationType === "corpus" ? <b>*</b> : null}</span><textarea value={form.remarks} onChange={(e) => update("remarks", e.target.value)} placeholder={form.donationType === "odaa" ? "Add details about the project or purpose of your gift" : form.donationType === "reunion" ? "Add any registration or reunion-related notes" : "Add any designation or instructions for your contribution"} rows={2} />{errors.remarks && <small className="field-error">{errors.remarks}</small>}</label>
+              {form.donationType === "odaa" && <div className="remarks-guidance"><p className="required-remark">* Please include project-specific details in the Notes / remarks field.</p></div>}
+              {form.donationType === "corpus" && <div className="remarks-guidance"><p className="required-remark">* Include any designation or contribution details in the Notes / remarks field.</p></div>}
+</section>
+<section className="form-section">
+<header className="step-head"><span>2</span><div><h2>About you</h2><p>Tell us a little about yourself.</p></div></header>
+<label className="field"><span>Full name <b>*</b></span><input value={form.name} onChange={(e) => update("name", e.target.value)} placeholder="Enter your full name" autoComplete="name" />{errors.name && <small className="field-error">{errors.name}</small>}</label>
+              <div className="field-row">
+                <label className="field"><span>Email address <b>*</b></span><input type="email" value={form.email} onChange={(e) => update("email", e.target.value)} placeholder="name@example.com" autoComplete="email" />{errors.email && <small className="field-error">{errors.email}</small>}</label>
+                <label className="field"><span>Mobile number <b>*</b></span><input type="tel" value={form.phone} onChange={(e) => update("phone", e.target.value)} placeholder="10-digit mobile number" maxLength={10} autoComplete="tel" />{errors.phone && <small className="field-error">{errors.phone}</small>}</label>
+              </div>
+              <div className="inline-question"><span>Are you an alumnus of IISc?</span><div className="radio-options"><label><input type="radio" name="isAlumni" checked={form.isAlumni === "yes"} onChange={() => update("isAlumni", "yes")} /> Yes</label><label><input type="radio" name="isAlumni" checked={form.isAlumni === "no"} onChange={() => update("isAlumni", "no")} /> No</label></div></div>
+              {form.isAlumni === "yes" && <div className="field-row alumni-fields"><label className="field"><span>Department</span><select value={form.department} onChange={(e) => update("department", e.target.value)}><option value="">-- Select Department --</option>{departmentOptions.map((department) => <option key={department} value={department}>{department}</option>)}</select></label><label className="field"><span>Year of graduation</span><select value={form.graduationYear} onChange={(e) => update("graduationYear", e.target.value)}><option value="">-- Select Year --</option>{graduationYears.map((year) => <option key={year} value={String(year)}>{year}</option>)}</select></label></div>}
+              <label className="anonymous-option">
+                <input
+                  type="checkbox"
+                  checked={form.donateAnonymously}
+                  onChange={(e) => update("donateAnonymously", e.target.checked)}
+                />
+                <span>Donate Anonymously</span>
+              </label>
+              </section>
+<section className="form-section">
+<header className="step-head"><span>3</span><div><h2>Receipt</h2><p>Tax details and delivery.</p></div></header>
+<label className="field pan-field"><span>PAN number <b>*</b></span><input value={form.pan} onChange={(e) => update("pan", e.target.value.toUpperCase())} placeholder="ABCDE1234F" maxLength={10} autoCapitalize="characters" autoComplete="off" />{errors.pan && <small className="field-error">{errors.pan}</small>}<small className="field-hint">PAN details are mandatory, irrespective of receipt preference.</small></label>
+
               {show80GOptions && <>
                 <div className="inline-question receipt-question">
                   <span>Would you like a Section 80G receipt?</span>
                   <div className="radio-options">
-                    <label><input type="radio" name="requires80G" checked={form.requires80G === "yes"} onChange={() => { update("requires80G", "yes"); }} /> Yes</label>
-                    <label><input type="radio" name="requires80G" checked={form.requires80G === "no"} onChange={() => { setForm((current) => ({ ...current, requires80G: "no", pan: "" })); setErrors((current) => ({ ...current, requires80G: "", pan: "" })); }} /> No</label>
+                    <label><input type="radio" name="requires80G" checked={form.requires80G === "yes"} onChange={() => update("requires80G", "yes")} /> Yes</label>
+                    <label><input type="radio" name="requires80G" checked={form.requires80G === "no"} onChange={() => update("requires80G", "no")} /> No</label>
                   </div>
                 </div>
                 {errors.requires80G && <small className="field-error">{errors.requires80G}</small>}
-                {form.requires80G === "yes" && <label className="field"><span>PAN number <b>*</b></span><input value={form.pan} onChange={(e) => update("pan", e.target.value.toUpperCase())} placeholder="ABCDE1234F" maxLength={10} />{errors.pan && <small className="field-error">{errors.pan}</small>}</label>}
               </>}
-            </section>
+
+              <div className="receipt-preferences receipt-preferences-inline">
+                <div className="inline-question receipt-delivery-question">
+                  <span>How would you prefer to receive your receipt? <b>*</b></span>
+                  <div className="radio-options">
+                    <label><input type="radio" name="receiptPreference" checked={form.receiptPreference === "softcopy"} onChange={() => update("receiptPreference", "softcopy")} /> Softcopy (Email)</label>
+                    <label><input type="radio" name="receiptPreference" checked={form.receiptPreference === "hardcopy"} onChange={() => update("receiptPreference", "hardcopy")} /> Hardcopy (Postal delivery)</label>
+                  </div>
+                </div>
+                {errors.receiptPreference && <small className="field-error">{errors.receiptPreference}</small>}
+                {form.receiptPreference === "hardcopy" && <div className="address-block">
+<label className="field"><span>Address line 1 <b>*</b></span><input value={form.address} onChange={(e) => update("address", e.target.value)} placeholder="House / Flat No., Street" autoComplete="address-line1" />{errors.address && <small className="field-error">{errors.address}</small>}</label>
+                  <label className="field"><span>Address line 2</span><input value={form.addressLine2} onChange={(e) => update("addressLine2", e.target.value)} placeholder="Area, locality, landmark" autoComplete="address-line2" /></label>
+                  <div className="field-row">
+                    <label className="field"><span>City <b>*</b></span><input value={form.city} onChange={(e) => update("city", e.target.value)} placeholder="City" autoComplete="address-level2" />{errors.city && <small className="field-error">{errors.city}</small>}</label>
+                    <label className="field"><span>PIN code <b>*</b></span><input value={form.pincode} onChange={(e) => update("pincode", e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="6-digit PIN" inputMode="numeric" autoComplete="postal-code" />{errors.pincode && <small className="field-error">{errors.pincode}</small>}</label>
+                  </div>
+                  <div className="field-row">
+                    <label className="field"><span>State <b>*</b></span><input value={form.state} onChange={(e) => update("state", e.target.value)} placeholder="State" autoComplete="address-level1" />{errors.state && <small className="field-error">{errors.state}</small>}</label>
+                    <label className="field"><span>Country <b>*</b></span><input value={form.country} onChange={(e) => update("country", e.target.value)} placeholder="Country" autoComplete="country-name" />{errors.country && <small className="field-error">{errors.country}</small>}</label>
+                  </div>
+                  </div>}
+              </div>
+</section>
           </div>
+
+          {ready && <div className="summary" role="status"><strong>Your details are complete</strong><p>{form.name}, ₹{donationAmount.toLocaleString("en-IN")}, {form.donationType === "odaa" ? form.project : form.donationType === "reunion" ? "Alumni Reunion 2026" : "Institute Corpus"}. Online payment isn’t connected yet, so nothing has been sent or charged.</p></div>}
 
           <div className="form-bottom">
             <p>For assistance, contact <a href="mailto:office.odaa@iisc.ac.in">office.odaa@iisc.ac.in</a>.</p>
-            <button className="submit-button" type="submit"><CreditCard size={16} /> Review donation details</button>
+            <button className="submit-button" type="submit"><CreditCard size={18} /> {donationAmount > 0 ? `Review ₹${donationAmount.toLocaleString("en-IN")} donation` : "Review donation"}</button>
           </div>
         </form>
       </section>
-      </main>
-
-      <section className="bank-details-page" id="bank-details-section" aria-label="Bank transfer details">
-        <div className="bank-details-content">
-          <div className="bank-details-brand">
-            <img src="/logo%201.png" alt="Indian Institute of Science" />
-          </div>
-          <p className="bank-kicker">ALTERNATIVE PAYMENT METHOD</p>
-          <h1>Bank transfer details</h1>
-          <p className="bank-intro">Sample bank information for layout preview only.</p>
-          <div className="bank-demo-warning" role="alert"><strong>DEMO DETAILS — NOT FOR PAYMENT</strong><span>These are fictional placeholder values. Do not transfer money using this information. Replace every field with bank details officially supplied by IISc before publishing.</span></div>
-
-          <div className="bank-details-card">
-            <div className="bank-card-heading">
-              <div><span className="bank-card-eyebrow">IISc · ODAA</span><h2>Account information</h2></div>
-              <Landmark size={25} />
-            </div>
-            <div className="bank-detail-grid">
-              {[
-                ["Account name", "ODAA Demo Account — SAMPLE ONLY"],
-                ["Bank name", "Example National Bank — DEMO"],
-                ["Branch", "Bengaluru Main Branch — DEMO"],
-                ["Account number", "000000000000 — DEMO"],
-                ["Account type", "Current Account — DEMO"],
-                ["IFSC code", "DEMO0000000"],
-                ["SWIFT / BIC code", "DEMOXX00XXX"],
-                ["MICR code", "000000000 — DEMO"],
-              ].map(([label, value]) => <div className="bank-detail-item" key={label}><span>{label}</span><strong>{value}</strong></div>)}
-            </div>
-            <div className="bank-transfer-note">
-              <strong>Demo notice</strong>
-              <p>All account information on this screen is fictional and intended only to preview the design. Do not use it for an actual transfer. Obtain and verify the official bank details directly from IISc ODAA before enabling bank transfers.</p>
-            </div>
-          </div>
-          <p className="bank-contact">For assistance, contact <a href="mailto:office.odaa@iisc.ac.in">office.odaa@iisc.ac.in</a>.</p>
-        </div>
-      </section>
-
-      <button
-        type="button"
-        className={`bank-navigation-toggle ${showBankDetails ? "back-mode" : ""}`}
-        onClick={showBankDetails ? navigateToDonationForm : navigateToBankDetails}
-        aria-label={showBankDetails ? "Scroll back to donation form" : "Scroll down to bank details"}
-      >
-        <span>{showBankDetails ? "BACK TO FORM" : "BANK"}</span>
-        {showBankDetails ? <ArrowUp size={22} /> : <ArrowDown size={22} />}
-      </button>
-    </div>
+    </main>
   );
 }
