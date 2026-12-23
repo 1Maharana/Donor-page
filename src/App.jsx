@@ -243,7 +243,7 @@ export default function App() {
             </section>
 
             <section className="form-section contribution-section">
-              <div className="section-heading-centered">n<div><h2>Your contribution</h2><p>Choose where and how you would like to give.</p></div></div>
+              <div className="section-heading-centered"><div><h2>Your contribution</h2><p>Choose where and how you would like to give.</p></div></div>
 
               <div className="field donation-type-field">
                 <span className="field-label">Donation category <b>*</b></span>
