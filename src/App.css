@@ -71,9 +71,6 @@ input[type=radio],input[type=checkbox]{accent-color:var(--navy)}
 .submit-button{display:flex;justify-content:center;align-items:center;gap:10px;min-height:54px;border:0;border-radius:8px;background:var(--navy);color:#fff;font-size:18px;font-weight:700;cursor:pointer}
 .submit-button:hover{background:#12293a}
 
-@media(max-width:900px){.donor-page{grid-template-columns:30% minmax(0,1fr)}.promo-copy,.promo-controls,.promo-project-link{left:16px;right:16px}.promo-project-link{font-size:13px}.field-row,.category-options{grid-template-columns:1fr}}
-@media(max-width:600px){.donor-page{display:block}.promo-panel{position:relative;height:360px}}
-@media(max-width:560px){.form-section{padding:20px 16px}.field-row,.category-options{grid-template-columns:1fr}.amount-preset{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* Donation-page styling: chips, amount grid, stepper, pill button */
@@ -94,9 +91,62 @@ input[type=radio],input[type=checkbox]{accent-color:var(--navy)}
 .stepper button:disabled{opacity:.45;cursor:default}
 .stepper output{width:72px;display:grid;place-items:center;font-size:20px}
 .submit-button{min-height:64px;border-radius:999px;font-size:20px;box-shadow:0 10px 24px rgba(27,56,76,.25)}
-@media(max-width:560px){.amount-presets{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* Side banner: content aligned to the left edge */
+/* Banner content stays left aligned */
 .promo-panel{text-align:left}
 .promo-controls{justify-content:flex-start;gap:14px}
-.promo-project-link{right:auto;max-width:calc(100% - 32px);justify-content:flex-start;padding:10px 16px}
+.promo-project-link{right:auto;justify-content:flex-start;padding:10px 16px}
+
+/* Laptop */
+@media(min-width:761px){
+  .donor-page{grid-template-columns:minmax(260px,38%) minmax(0,1fr)}
+  .donor-form{max-width:720px}
+}
+/* Smaller laptop and tablet */
+@media(min-width:761px) and (max-width:1100px){
+  .donor-main{padding:24px 20px}
+  .form-section{padding:22px 18px}
+  .promo-copy,.promo-controls,.promo-project-link{left:20px;right:20px}
+  .promo-project-link{right:auto}
+  .field-row{grid-template-columns:1fr}
+}
+/* Short laptop screens */
+@media(min-width:761px) and (max-height:700px){
+  .promo-copy{bottom:124px}
+  .promo-copy h2{font-size:28px}
+  .form-heading{margin-bottom:14px}
+  .field input,.field select{height:48px}
+  .amount-preset,.amount-presets .amount-input-wrap{min-height:54px}
+  .field .amount-presets input{height:48px}
+}
+/* Mobile */
+@media(max-width:760px){
+  .donor-page{display:block}
+  .promo-panel{position:relative;height:220px}
+  .promo-copy{left:16px;right:16px;bottom:58px}
+  .promo-copy h2{font-size:23px;margin:6px 0 0}
+  .promo-copy p,.promo-controls>button{display:none}
+  .promo-controls{left:16px;bottom:22px}
+  .promo-project-link{left:auto;right:16px;bottom:12px;padding:6px 12px;font-size:13px}
+  .donor-main{padding:14px 12px 24px}
+  .form-heading{margin-bottom:12px}
+  .giving-page-logo{height:56px}
+  .form-columns{gap:12px}
+  .form-section{padding:20px 14px;border-radius:14px}
+  .field-row{grid-template-columns:1fr;gap:0}
+  .amount-presets{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .amount-preset{font-size:18px}
+  .radio-options label{min-height:36px}
+  .form-bottom{display:contents}
+  .form-bottom p{margin:16px 0;text-align:center}
+  .submit-button{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;width:100%;min-height:56px;font-size:18px}
+}
+
+/* Full width: override starter styles on #root, body and headings */
+:root{color-scheme:light}
+html body{display:block;margin:0;width:100%}
+html body #root{display:block;width:100%;max-width:none;margin:0;border:0;text-align:left}
+.donor-page{width:100%}
+.donor-page .step-head h2{color:var(--ink);letter-spacing:0}
+.donor-main{text-align:left}
+@media(min-width:761px){.donor-form{max-width:1000px}}
