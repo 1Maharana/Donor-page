@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   Landmark, HeartHandshake, GraduationCap, 
-  CreditCard, IndianRupee, ArrowUpRight, ChevronLeft, ChevronRight, 
+  IndianRupee, ArrowUpRight, ChevronLeft, ChevronRight, 
 } from "lucide-react";
 import "./App.css";
 
@@ -133,6 +133,12 @@ export default function App() {
     setErrors((current) => ({ ...current, [field]: "", requires80G: "", pan: "" }));
   };
 
+  const setHeads = (count) => {
+    const total = count * 2000;
+    setForm((current) => ({ ...current, reunionHeads: count ? String(count) : "", amount: count ? String(total) : "", requires80G: total >= 10000 ? current.requires80G : "", pan: total >= 10000 ? current.pan : "" }));
+    setErrors((current) => ({ ...current, reunionHeads: "", amount: "", requires80G: "", pan: "" }));
+  };
+
   const donationAmount = Number(form.amount) || 0;
   const show80GOptions = donationAmount >= 10000;
 
@@ -246,23 +252,29 @@ export default function App() {
                 <div className="field amount-field">
                   <span>Donation amount <b>*</b></span>
                   <div className="amount-presets" role="group" aria-label="Suggested donation amounts">
-                    {[10000, 25000, 50000].map((amount) => (
+                    {[1000, 5000, 10000, 25000, 50000].map((amount) => (
                       <button key={amount} type="button" className={`amount-preset ${Number(form.amount) === amount ? "selected" : ""}`} aria-pressed={Number(form.amount) === amount} onClick={() => update("amount", String(amount))}>
                         ₹{amount.toLocaleString("en-IN")}
                       </button>
                     ))}
+                  <div className="amount-input-wrap"><IndianRupee size={17} /><input aria-label="Other amount" type="number" min="1" step="1" value={form.amount} onChange={(e) => update("amount", e.target.value)} placeholder="Other" /></div>
                   </div>
-                  <div className="amount-input-wrap"><IndianRupee size={17} /><input type="number" min="1" step="1" value={form.amount} onChange={(e) => update("amount", e.target.value)} placeholder="Or enter a custom amount" /><small>INR</small></div>
+                  {show80GOptions && <p className="note">✓ You can request a Section 80G receipt for this amount.</p>}
                   {errors.amount && <small className="field-error">{errors.amount}</small>}
                 </div>
               </>}
 
               {form.donationType === "reunion" && <>
                 <div className="reunion-rate">Registration per head: <strong>INR 2,000</strong> <span>(inclusive of 18% GST)</span></div>
-                <label className="field conditional-donation-field"><span>Number of registrations <b>*</b></span>
-                  <select value={form.reunionHeads} onChange={(e) => { const heads = e.target.value; const total = heads ? String(Number(heads) * 2000) : ""; setForm((current) => ({ ...current, reunionHeads: heads, amount: total, requires80G: Number(total) >= 10000 ? current.requires80G : "", pan: Number(total) >= 10000 ? current.pan : "" })); setErrors((current) => ({ ...current, reunionHeads: "", requires80G: "", pan: "" })); }}><option value="">-- Select number of registrations --</option>{Array.from({length: 10}, (_, i) => i + 1).map((n) => <option key={n} value={String(n)}>{n} {n === 1 ? "person" : "people"} — ₹{(n * 2000).toLocaleString("en-IN")}</option>)}</select>
+                <div className="field">
+                  <span>Number of registrations <b>*</b></span>
+                  <div className="stepper">
+                    <button type="button" aria-label="Remove one registration" disabled={!form.reunionHeads} onClick={() => setHeads(Number(form.reunionHeads) - 1)}>−</button>
+                    <output aria-live="polite">{form.reunionHeads || 0}</output>
+                    <button type="button" aria-label="Add one registration" disabled={Number(form.reunionHeads) >= 10} onClick={() => setHeads(Number(form.reunionHeads) + 1)}>+</button>
+                  </div>
                   {errors.reunionHeads && <small className="field-error">{errors.reunionHeads}</small>}
-                </label>
+                </div>
                 <div className="field amount-field"><span>Total contribution <b>*</b></span><div className="amount-input-wrap"><IndianRupee size={17} /><input type="text" value={form.amount ? Number(form.amount).toLocaleString("en-IN") : ""} placeholder="Calculated from registrations" readOnly /><small>INR</small></div>{errors.amount && <small className="field-error">{errors.amount}</small>}</div>
               </>}
 
@@ -270,13 +282,14 @@ export default function App() {
                 <div className="field amount-field">
                   <span>Donation amount <b>*</b></span>
                   <div className="amount-presets" role="group" aria-label="Suggested donation amounts">
-                    {[10000, 25000, 50000].map((amount) => (
+                    {[1000, 5000, 10000, 25000, 50000].map((amount) => (
                       <button key={amount} type="button" className={`amount-preset ${Number(form.amount) === amount ? "selected" : ""}`} aria-pressed={Number(form.amount) === amount} onClick={() => update("amount", String(amount))}>
                         ₹{amount.toLocaleString("en-IN")}
                       </button>
                     ))}
+                  <div className="amount-input-wrap"><IndianRupee size={17} /><input aria-label="Other amount" type="number" min="1" step="1" value={form.amount} onChange={(e) => update("amount", e.target.value)} placeholder="Other" /></div>
                   </div>
-                  <div className="amount-input-wrap"><IndianRupee size={17} /><input type="number" min="1" step="1" value={form.amount} onChange={(e) => update("amount", e.target.value)} placeholder="Or enter a custom amount" /><small>INR</small></div>
+                  {show80GOptions && <p className="note">✓ You can request a Section 80G receipt for this amount.</p>}
                   {errors.amount && <small className="field-error">{errors.amount}</small>}
                 </div>
               </>}
@@ -352,7 +365,7 @@ export default function App() {
 
           <div className="form-bottom">
             <p>For assistance, contact <a href="mailto:office.odaa@iisc.ac.in">office.odaa@iisc.ac.in</a>.</p>
-            <button className="submit-button" type="submit"><CreditCard size={18} /> {donationAmount > 0 ? `Review ₹${donationAmount.toLocaleString("en-IN")} donation` : "Review donation"}</button>
+            <button className="submit-button" type="submit"><HeartHandshake size={18} /> {donationAmount > 0 ? `Donate ₹${donationAmount.toLocaleString("en-IN")}` : "Donate"}</button>
           </div>
         </form>
       </section>
